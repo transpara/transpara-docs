@@ -1,0 +1,88 @@
+---
+title: How the Platform Works
+sidebar_label: How the Platform Works
+description: "How data moves through Transpara from your existing systems to a KPI on screen, what gives it meaning, and which module does what."
+slug: /transpara-platform/getting-started/how-the-platform-works
+tags: ['documentation']
+---
+
+<Callout title="Transpara Platform is under development" type="check">
+Welcome to the journey from Visual KPI to the all new Transpara real-time operational intelligence platform. The new platform is already being battle-tested with major customers (let us know if you want to take part), but is also still in development. The documentation will be updated over time as new features are released. Stay tuned for more updates!
+</Callout>
+
+Transpara connects to existing data sources, applies a common operational model across them all, calculates derived results as data changes, and delivers output visually and in context.
+
+## The Model and the Data Flow
+
+Transpara separates two concerns.
+
+The **operational model**, or asset model, defines structure and meaning: assets, their hierarchy, the KPIs on them, the limits and targets that make those KPIs interpretable, and the relationships between them. You build it in tStudio, Model Builder, or through the Remote Context Service, and tGraph stores it. See [Configuration](#configuration).
+
+The **data flow** moves values through the platform at runtime: values arrive from internal and external sources, calculations run when their inputs change or on their own triggers, and results reach the applications. It runs continuously.
+
+This is where the data and the model (metadata) come together at runtime. The model supplies the context that lets Transpara present a value as a KPI with status, color, and limits. Keeping the two separate has real advantages, including speed and the flexibility to change things quickly without regenerating everything.
+
+## Data Flow
+
+### Connectivity and Storage
+
+Transpara reads from external systems through two mechanisms, and you choose one per source. Both use the tData Gateway, which makes every data source look the same to the platform without changing anything on the source itself. This is how multiple historians, relational databases, custom applications, and external data such as weather work together without customization.
+
+**Interfaces** read data in place and don't copy it into the platform. Use an Interface when the source can serve the information reliably and the data should stay where it is. This is common for historians, relational databases, and APIs.
+
+**[Extractors](/transpara-platform/setup/data-extractors/extractors)** ingest data into the platform and store it in [tStore](/transpara-platform/tstore/). Use an Extractor when you need caching for performance or analytics, calculations that combine data across sources, retention under your own control, or ingestion rate management for a constrained source. This is common for PLCs, DCS over OPC, MQTT, and IoT devices. You also use Extractors when you want tStore as a primary historian or to replace legacy systems.
+
+Most deployments use both. You choose per source and can change it later.
+
+Together, Interfaces and Extractors form the Virtual Data Lake, which presents historians, SCADA, OPC, MQTT, IoT devices, relational databases, ERPs, and cloud services as a single addressable set of sources.
+
+### Calculations and Advanced Analytics
+
+[tCalc](/transpara-platform/tcalc/) is a modern calculation and analytics engine that executes calculations against the model, from simple math to sophisticated Python code, machine learning, and AI scenarios. Calculations run when their inputs change, on a schedule, at fixed intervals, or at sunrise and sunset, and tCalc can recalculate history.
+
+tCalc supports simple arithmetic configured through the interface, user-defined functions, and integrations with data science tools such as MATLAB, Jupyter Notebook, and RStudio. It produces derived KPIs, calculated rollups and KPIs through the hierarchy, batch and shift calculations, and the conditions that alerts evaluate.
+
+### Applications
+
+People work with Transpara in different applications, depending on their role and the task at hand.
+
+#### End users
+
+**[tView](/transpara-platform/tview/).** Live, interactive, and role-based: KPIs, dashboards, trends, alerts, and collaboration on any device, from phones and tablets to large video walls and everything in between. tView is a web application that works automatically in any modern browser on any device.
+
+#### Authoring and administration
+
+**[tStudio](/transpara-platform/tstudio/).** Modeling and hierarchy authoring, KPI and dashboard creation, calculation configuration, system administration, and more. See [Configuration](#configuration).
+
+#### AI applications
+
+Transpara also offers several ways to work with the system through AI, including:
+
+* **Model Builder.** Create new models and change existing ones in natural language. It works in tandem with tStudio. See [Configuration](#configuration).
+* **AI for tCalc.** Create, change, and test calculations in natural language.
+* **[Agentic Monitoring](/transpara-platform/ai/agentic-monitoring-service).** Watch all of the data, KPIs, and relationships automatically, and surface issues users missed or didn't know to ask about.
+* **VizLab.** Generate custom visualizations on top of your real model, data, and KPIs, so every chart keeps the same status and context as the rest of Transpara.
+
+## The Operational Model
+
+tGraph is the platform's underlying knowledge graph. It can hold multiple models, which include a hierarchy, KPI definitions with limits and targets, templates, attributes, calculations, users, and more. It also holds the relationships between all of these items, whether someone configured them or the graph discovered them automatically. tGraph also stores comments, replies, annotations, and AI findings.
+
+A graph database foundation makes relationships and traversal efficient and flexible. Retrieving all upstream inputs across several levels of calculation dependency is a native graph operation and completes in milliseconds. Automated root cause analysis and many other use cases depend on this capability.
+
+### Configuration
+
+You can build and change the model in three ways, and you can use them together:
+
+* **tStudio.** Author and edit the model by hand: the hierarchy, KPIs, limits, calculations, and dashboards.
+* **Model Builder.** Create a new model or change an existing one in natural language. It works in tandem with tStudio.
+* **Remote Context Service (RCS).** Synchronize metadata and hierarchy context from the systems that already hold it, such as PI AF, AspenTech inmation, other asset modeling tools, and custom applications. RCS lets you reuse the modeling work you've already done, and even configure Transpara remotely from those systems.
+
+See Core Concepts for definitions of the objects in the model.
+
+## Where to Go Next
+
+* Core Concepts for KPIs, models, hierarchy, templates, and attributes.
+* AI Overview for the AI capabilities in detail.
+* [Setup](/transpara-platform/setup/system-requirements) for system requirements, installation, and source configuration.
+* [tStudio](/transpara-platform/tstudio/) for building models, KPIs, and dashboards.
+* [tView](/transpara-platform/tview/) for the end-user application.
