@@ -1,20 +1,518 @@
-/* Loaded on every page. (Fonts are set in writedocs.json, styles.fonts.) */
+/* ==========================================================================
+   Transpara Docs theme (WriteDocs 2.0). Loaded on every page.
+   Follows the Transpara brand and Option C of the docs redesign board
+   (draft 2, Dec 17): Paper and Ink, Instrument Sans (set in writedocs.json,
+   styles.fonts), ink links with a Green 69 underline, 4px control corners,
+   8px container corners, no shadows, no side stripes, light only.
+   Colors, logo, tabs, topbar links and footer columns live in writedocs.json.
+   WriteDocs scopes its component styles with an attribute, so overrides here
+   start with "html" to outweigh them.
+   ========================================================================== */
 
-/* The circles background (styles.background.images in writedocs.json)
-   sits at the left, as it always has. */
-html body {
-  background-position: left;
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+/* 1. Brand tokens, and WriteDocs' own variables mapped onto them ---------- */
+:root {
+  --tp-paper: #f7f6f3;
+  --tp-white: #ffffff;
+  --tp-mist: #eeede9;
+  --tp-line: #dededc;
+  --tp-border: #cacbc9;
+  --tp-muted: #6d6f6f;
+  --tp-g600: #454849;
+  --tp-g800: #2b2e30;
+  --tp-ink: #14181a;
+  --tp-lime: #84cc16;
+  --tp-g69: #70b102;
+  --tp-warn-bg: #fbf4d4;
+  --tp-warn-line: #e2cc6b;
+  --tp-danger-bg: #fbe5e4;
+  --tp-danger-line: #f0b9b8;
+  --tp-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
 
-/* The article column stays on the page color, over the background; the
-   sidebar and the "On this page" column show it. */
+html,
+html[data-theme="light"] {
+  --wd-border: var(--tp-line);
+  --wd-text: var(--tp-ink);
+  --wd-heading: var(--tp-ink);
+  --wd-text-muted: var(--tp-g600);
+  --wd-nav-title: var(--tp-g600);
+  --wd-nav-text: var(--tp-g600);
+}
+
+/* 2. Base ------------------------------------------------------------------ */
+html body {
+  font-stretch: 96%;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--tp-lime);
+  color: var(--tp-ink);
+}
+
+:where(a, button, input, summary, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--tp-ink);
+  outline-offset: 2px;
+}
+
+/* The article column sits on Paper like the rest of the page */
 .wd-main-col {
   background-color: var(--wd-background);
 }
 
-/* Except on the homepage, which sits on the background. */
-.wd-main-col:has(.tp-home) {
-  background-color: transparent;
+/* Reading column held to a comfortable width */
+html .wd-article {
+  max-width: 860px;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+/* Headings: 600, narrowed. 40px titles: docs titles run long and sit in a
+   narrower column than the website's. */
+html .wd-article h1,
+html .wd-article h2,
+html .wd-article h3,
+html .wd-article h4 {
+  font-weight: 600;
+  color: var(--tp-ink);
+  text-wrap: balance;
+}
+
+html .wd-article h1 {
+  font-size: 40px;
+  font-stretch: 88%;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+}
+
+html .wd-article h2 {
+  font-size: 28px;
+  font-stretch: 88%;
+  line-height: 1.15;
+  letter-spacing: -0.008em;
+}
+
+html .wd-article h3 {
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+@media (max-width: 860px) {
+  html .wd-article h1 {
+    font-size: 34px;
+  }
+
+  html .wd-article h2 {
+    font-size: 26px;
+  }
+}
+
+html .wd-article p,
+html .wd-article li {
+  text-wrap: pretty;
+}
+
+/* Links in running text: ink words, 2px Green 69 underline, ink on hover */
+html .wd-article a:not(.wd-card):not(.wd-heading-anchor):not([class*="wd-prevnext"]):not(.wd-tab-link):not(.wd-breadcrumb-item a),
+html .wd-footer-column-links a:hover {
+  color: var(--tp-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--tp-g69);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+html .wd-article a:not(.wd-card):not(.wd-heading-anchor):not([class*="wd-prevnext"]):not(.wd-tab-link):not(.wd-breadcrumb-item a):hover {
+  text-decoration-color: var(--tp-ink);
+}
+
+/* Lists: markers in the muted color */
+html .wd-article li::marker {
+  color: var(--tp-muted);
+}
+
+/* 3. Topbar ----------------------------------------------------------------- */
+
+/* The current tab: ink text, a 2px ink bar (the accent is set in writedocs.json) */
+html .wd-tab-link {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--tp-g600);
+}
+
+html .wd-tab-link:hover {
+  color: var(--tp-ink);
+}
+
+html .wd-tab-link.active {
+  color: var(--tp-ink);
+  font-weight: 600;
+}
+
+/* Links that leave the docs carry an out arrow */
+html .wd-tab-link[target="_blank"]::after,
+html .wd-topbar-links a[href="https://www.transpara.com/"]::after {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-left: 5px;
+  vertical-align: -1px;
+  background-color: var(--tp-muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 16L18 6M10 6h8v8'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 16L18 6M10 6h8v8'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Training, Support, transpara.com: plain ink links, green underline on hover */
+html .wd-topbar-links a {
+  color: var(--tp-ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+html .wd-topbar-links a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--tp-g69);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* 4. Sidebar --------------------------------------------------------------- */
+
+/* Group labels: 14px, 700, 75% width */
+html .wd-nav-section-title {
+  font-size: 14px;
+  font-weight: 700;
+  font-stretch: 75%;
+  letter-spacing: 0.08em;
+  color: var(--tp-g600);
+}
+
+html .wd-nav-list li a,
+html .wd-nav-list li summary {
+  color: var(--tp-g600);
+  font-size: 15px;
+  border-radius: 4px;
+}
+
+html .wd-nav-list li a:hover,
+html .wd-nav-list li summary:hover {
+  color: var(--tp-ink);
+  background: var(--tp-mist);
+}
+
+/* The current page: a white block, hairline edge, green dot at the end */
+html .wd-nav-list li a.active:not(summary a) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--tp-ink);
+  font-weight: 600;
+  background: var(--tp-white);
+  box-shadow: inset 0 0 0 1px var(--tp-line);
+  border-left-color: transparent;
+}
+
+html .wd-nav-list li a.active:not(summary a)::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tp-g69);
+}
+
+html .wd-nav-list li summary.active,
+html .wd-nav-list li summary.active a {
+  color: var(--tp-ink);
+  font-weight: 600;
+}
+
+/* On this page */
+html .wd-toc-item a {
+  color: var(--tp-g600);
+}
+
+html .wd-toc-item a:hover,
+html .wd-toc-item a.active {
+  color: var(--tp-ink);
+}
+
+/* Breadcrumbs */
+html .wd-breadcrumb-item,
+html .wd-breadcrumb-item a {
+  color: var(--tp-g600);
+  font-size: 14px;
+}
+
+html .wd-breadcrumb-item a:hover {
+  color: var(--tp-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--tp-g69);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* 5. Content components ---------------------------------------------------- */
+
+/* Callouts: a white panel with a hairline, no side stripe. The icon and the
+   tint carry the meaning: warnings yellow, danger red; the rest stay white. */
+html .wd-callout.wd-callout {
+  border: 1px solid var(--tp-line);
+  border-left: 1px solid var(--tp-line);
+  border-radius: 8px;
+  background: var(--tp-white);
+  padding: 18px 20px;
+  gap: 14px;
+}
+
+html .wd-callout-icon.wd-callout-icon {
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  color: var(--tp-ink);
+}
+
+html .wd-callout-title.wd-callout-title {
+  color: var(--tp-ink);
+  font-weight: 600;
+}
+
+html .wd-callout-body.wd-callout-body {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+html .wd-callout-tip.wd-callout-tip .wd-callout-icon.wd-callout-icon,
+html .wd-callout-check.wd-callout-check .wd-callout-icon.wd-callout-icon {
+  color: #5d9202;
+}
+
+html .wd-callout-warning.wd-callout-warning {
+  background: var(--tp-warn-bg);
+  border-color: var(--tp-warn-line);
+}
+
+html .wd-callout-warning.wd-callout-warning .wd-callout-icon.wd-callout-icon {
+  color: #8a6d00;
+}
+
+html .wd-callout-danger.wd-callout-danger {
+  background: var(--tp-danger-bg);
+  border-color: var(--tp-danger-line);
+}
+
+html .wd-callout-danger.wd-callout-danger .wd-callout-icon.wd-callout-icon {
+  color: #c23b3a;
+}
+
+/* Cards: white on Paper, 8px corners, no edge; a 1px ink edge on hover */
+html .wd-card.wd-card {
+  background: var(--tp-white);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  box-shadow: none;
+  transition: border-color 0.15s ease;
+}
+
+html a.wd-card.wd-card:hover {
+  border-color: var(--tp-ink);
+  box-shadow: none;
+  transform: none;
+}
+
+html .wd-card-title.wd-card-title {
+  font-weight: 600;
+  color: var(--tp-ink);
+}
+
+/* Accordions: white panels, 8px corners */
+html .wd-accordion.wd-accordion {
+  background: var(--tp-white);
+  border-color: var(--tp-line);
+  border-radius: 8px;
+}
+
+/* Screenshots: 1px line, 4px corners, no shadow */
+html .wd-image.wd-image {
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+html .wd-image-figure-framed.wd-image-figure-framed {
+  border-color: var(--tp-line);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+html .wd-image-caption.wd-image-caption {
+  font-size: 14px;
+  color: var(--tp-muted);
+}
+
+/* Tables: open columns under one ink line, a hairline between rows, no box,
+   header in sentence case, numbers in tabular figures */
+html .wd-article .wd-table-wrap {
+  border: 0;
+  border-top: 1px solid var(--tp-ink);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+html .wd-article table {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  background: transparent;
+}
+
+html .wd-article table th {
+  background: transparent;
+  color: var(--tp-ink);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  padding: 10px 20px 10px 0;
+  border-bottom: 1px solid var(--tp-line);
+}
+
+html .wd-article table td {
+  padding: 9px 20px 9px 0;
+  border-bottom: 1px solid var(--tp-line);
+  color: var(--tp-ink);
+}
+
+html .wd-article table tr,
+html .wd-article table thead {
+  background: transparent;
+}
+
+/* Code: ink blocks, inline code on white with a hairline */
+html .wd-code-block {
+  border: 0;
+  border-radius: 8px;
+}
+
+html .wd-code-block,
+html .wd-code-block .astro-code {
+  background-color: var(--tp-ink) !important;
+}
+
+html .wd-code-block pre,
+html .wd-code-block code {
+  font-family: var(--tp-mono);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+html .wd-article :not(pre) > code {
+  background: var(--tp-white);
+  border: 1px solid var(--tp-line);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: var(--tp-mono);
+  font-size: 0.86em;
+  color: var(--tp-ink);
+}
+
+/* Tabs: text tabs, a 2px ink underline on the active one */
+html .wd-tabs-btn.wd-tabs-btn {
+  color: var(--tp-g600);
+  font-weight: 500;
+}
+
+html .wd-tabs-btn.wd-tabs-btn:hover {
+  color: var(--tp-ink);
+}
+
+html .wd-tabs-btn.wd-tabs-btn[aria-selected="true"] {
+  color: var(--tp-ink);
+  font-weight: 600;
+  border-bottom-color: var(--tp-ink);
+}
+
+/* Previous and next: white cards, a 1px ink edge on hover */
+html .wd-prevnext-card.wd-prevnext-card {
+  background: var(--tp-white);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+html .wd-prevnext-card.wd-prevnext-card:hover {
+  border-color: var(--tp-ink);
+}
+
+/* Glossary (snippets/FilterComponent): white cards, Muted field edges */
+html .filterComponent .vocabulary-card {
+  margin-bottom: 12px;
+  padding: 16px 20px;
+  background-color: var(--tp-white);
+  border-radius: 8px;
+}
+
+html .filterComponent input,
+html .filterComponent select {
+  border-color: var(--tp-muted);
+  background: var(--tp-white);
+}
+
+/* 6. Footer: an ink band with the logo and link columns (writedocs.json) --- */
+html .wd-footer {
+  --wd-text: var(--tp-paper);
+  --wd-text-muted: var(--tp-border);
+  background: var(--tp-ink);
+  color: var(--tp-paper);
+  border-top: 0;
+  padding: 56px 0 40px;
+}
+
+html .wd-footer .wd-footer-brand {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+html .wd-footer .wd-footer-brand img {
+  height: 32px;
+  width: auto;
+}
+
+html .wd-footer .wd-footer-brand::after {
+  content: "Now you know.";
+  display: block;
+  margin-top: 12px;
+  font-size: 17px;
+  color: var(--tp-paper);
+}
+
+html .wd-footer-column-title {
+  font-size: 14px;
+  font-weight: 700;
+  font-stretch: 75%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tp-border);
+}
+
+html .wd-footer-column-links a {
+  color: var(--tp-paper);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+html .wd-footer-column-links a:hover {
+  color: var(--tp-paper);
+  text-decoration-color: var(--tp-lime);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html * {
+    transition: none !important;
+  }
 }
 
 /* SvgFont (snippets/SvgFont.mdx): an icon inline with the text, in the

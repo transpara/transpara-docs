@@ -1,47 +1,153 @@
 ---
-title: Visual KPI Docs
-description: 'Transpara Visual KPI documentation: connect industrial, business, and external data sources to build KPIs, dashboards, analytics, and alerts in one view.'
+title: Transpara documentation
+description: 'Transpara documentation: install, connect, build and run the Transpara platform and Visual KPI.'
 mode: custom
 ---
 
-<a className="tp-home-banner" href="/transpara-platform/getting-started/">
-  <span>Explore the new Transpara platform</span>
-</a>
+{/* Home page, Option C of the docs redesign board (draft 2, Dec 17).
+    Styles: homepage.css. The search field and "ask the AI assistant" open
+    the site search and Ask AI through home-search.js. */}
 
 <div className="tp-home">
-  <header className="tp-home-hero">
-    <div className="tp-home-hero-title">
-      <h1>Visual KPI Docs</h1>
-      <p>Everything in One Place, From Any Place</p>
-    </div>
-    <div className="tp-home-hero-text">
-      <p>
-        Get one single view of operations across all of your data sources without moving anything or enduring a huge
-        project. Visual KPI supports thousands of industrial, business and external data sources and delivers stunning
-        visualizations, KPIs, dashboards, analytics, and alerts.
-      </p>
-      <a className="tp-home-button" href="/visual-kpi/getting-started/what-is-visual-kpi">Get started</a>
-    </div>
-  </header>
 
-  <CardGroup cols={3}>
-    <Card title="Using Visual KPI" img="/media/homepage/card1.png" href="/visual-kpi/end-user/overview">
-      Explore all features and functionalities available on Visual KPI.
-    </Card>
-    <Card title="Design" img="/media/homepage/card3.png" href="/visual-kpi/visual-kpi-designer/overview">
-      Create KPIs, charts, tables and define the hierarchy of your data.
-    </Card>
-    <Card title="Interfaces" img="/media/homepage/card2.png" href="/visual-kpi/setup-and-administration/interfaces/interfaces">
-      Use existing interfaces or create new ones to connect new data sources into your system.
-    </Card>
-    <Card title="Setup and Installation" img="/media/homepage/card4.png" href="/visual-kpi/setup-and-administration/overview">
-      Prepare your system and install the Visual KPI software.
-    </Card>
-    <Card title="Tutorial" img="/media/homepage/card5.png" href="https://www.transpara.com/training/">
-      Check our free and online courses.
-    </Card>
-    <Card title="FAQ" img="/media/homepage/card6.png" href="/faqs">
-      Access Transpara Visual KPI to find answers for your questions.
-    </Card>
-  </CardGroup>
+  <section className="tph-hero">
+    <img className="tph-rings" src="/media/brand/rings-on-dark.svg" alt="" aria-hidden="true" />
+    <div className="tph-wrap">
+      <h1 className="tph-hero-title">Transpara documentation</h1>
+      <p className="tph-lead">Install, connect, build and run the Transpara platform and Visual KPI.</p>
+      <button type="button" className="tph-search" data-tph-search aria-label="Search the documentation">
+        <span className="tph-search-icon" aria-hidden="true"></span>
+        <span className="tph-search-ph">Search the documentation</span>
+        <span className="tph-search-btn" aria-hidden="true">Search</span>
+      </button>
+      <p className="tph-ask">Or <button type="button" className="tph-tl" data-tph-ask>ask the AI assistant</button> a question in your own words.</p>
+      <nav className="tph-quick" aria-label="Start here">
+        <span className="tph-label">Start here</span>
+        <a href="/transpara-platform/getting-started/how-the-platform-works/">How the Platform Works</a>
+        <a href="/transpara-platform/setup/deployment/">Deployment</a>
+        <a href="/transpara-platform/setup/data-extractors/extractors/">Extractors</a>
+        <a href="/transpara-platform/tview/working-with-ai/">Working with AI</a>
+      </nav>
+      <nav className="tph-quick" aria-label="Core topics">
+        <span className="tph-label">Core topics</span>
+        <a href="/visual-kpi/end-user/basic-navigation/alerts/">Alerts</a>
+        <a href="/visual-kpi/end-user/features/visualizations/visualizations/">Visualizations</a>
+        <a href="/transpara-platform/tcalc/">Calculations</a>
+        <a href="/transpara-platform/tstore/">Historian</a>
+        <a href="/transpara-platform/getting-started/tmodel/">Modeling and hierarchy</a>
+      </nav>
+    </div>
+  </section>
+
+  <section className="tph-sec" aria-label="Products">
+    <div className="tph-wrap tph-split">
+      <div className="tph-prod">
+        <div className="tph-prod-head">
+          <h2><a href="/transpara-platform/getting-started/">Transpara platform</a></h2>
+          <img className="tph-prod-logo tph-mark" src="/media/brand/transpara-logo-on-light.svg" alt="" />
+        </div>
+        <p>Real-time operations software with Industrial AI built in. Set up the platform, connect your data and work in each module.</p>
+        <div className="tph-mods">
+          <a className="tph-mod" href="/transpara-platform/tview/">
+            <img src="/media/brand/modules/transpara-module-tview-on-light-large.svg" alt="" />
+            <span className="tph-mod-txt"><b>tView</b><span>Dashboards and visualizations for KPIs, alerts and analytics results in real time.</span></span>
+          </a>
+          <a className="tph-mod" href="/transpara-platform/tstudio/">
+            <img src="/media/brand/modules/transpara-module-tstudio-on-light-large.svg" alt="" />
+            <span className="tph-mod-txt"><b>tStudio</b><span>Configure the platform, create models, define templates and manage access.</span></span>
+          </a>
+          <a className="tph-mod" href="/transpara-platform/getting-started/tmodel/">
+            <img src="/media/brand/modules/transpara-module-tmodel-on-light-large.svg" alt="" />
+            <span className="tph-mod-txt"><b>tModel</b><span>Your assets, KPIs and templates in one knowledge graph.</span></span>
+          </a>
+          <a className="tph-mod" href="/transpara-platform/tstore/">
+            <img src="/media/brand/modules/transpara-module-tstore-on-light-large.svg" alt="" />
+            <span className="tph-mod-txt"><b>tStore</b><span>Time-series data, as a temporary cache or as persistent storage.</span></span>
+          </a>
+          <a className="tph-mod" href="/transpara-platform/tcalc/">
+            <img src="/media/brand/modules/transpara-module-tcalc-on-light-large.svg" alt="" />
+            <span className="tph-mod-txt"><b>tCalc</b><span>Real-time and event-triggered calculations.</span></span>
+          </a>
+          <a className="tph-mod" href="/transpara-platform/ai/agentic-monitoring-service/">
+            <img src="/media/brand/modules/transpara-module-ai-on-light-large.svg" alt="" />
+            <span className="tph-mod-txt"><b>AI</b><span>Ask tView about your operations, and let Agentic Monitoring watch for you.</span></span>
+          </a>
+        </div>
+        <a className="tph-tl tph-more-l" href="/transpara-platform/getting-started/">Start with What is the Transpara platform?</a>
+      </div>
+
+      <div className="tph-prod tph-small">
+        <div className="tph-prod-head">
+          <h2><a href="/visual-kpi/getting-started/what-is-visual-kpi/">Visual KPI</a></h2>
+          <img className="tph-prod-logo" src="/media/brand/VisualKPI-on-light.svg" alt="" />
+        </div>
+        <p>Our original product, fully supported.</p>
+        <ul className="tph-list">
+          <li><a href="/visual-kpi/getting-started/what-is-visual-kpi/"><span>What is Visual KPI?</span><i className="tph-arrow" aria-hidden="true"></i></a></li>
+          <li><a href="/visual-kpi/setup-and-administration/installation/prepare-your-system/"><span>Prepare Your System</span><i className="tph-arrow" aria-hidden="true"></i></a></li>
+          <li><a href="/visual-kpi/setup-and-administration/interfaces/interfaces/"><span>Interfaces</span><i className="tph-arrow" aria-hidden="true"></i></a></li>
+          <li><a href="/visual-kpi/visual-kpi-designer/overview/"><span>Visual KPI Designer</span><i className="tph-arrow" aria-hidden="true"></i></a></li>
+          <li><a href="/visual-kpi/end-user/overview/"><span>Using Visual KPI</span><i className="tph-arrow" aria-hidden="true"></i></a></li>
+          <li><a href="/visual-kpi/reference/functions/"><span>Functions and Formulas</span><i className="tph-arrow" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section className="tph-sec">
+    <div className="tph-wrap">
+      <h2 className="tph-sec-title">Find it by what you're doing</h2>
+      <div className="tph-tasks">
+        <div className="tph-task">
+          <h3>Install and set up</h3>
+          <ul>
+            <li><a href="/transpara-platform/setup/system-requirements/"><b>System Requirements</b><small>Transpara platform</small></a></li>
+            <li><a href="/transpara-platform/setup/deployment/"><b>Deployment</b><small>Transpara platform</small></a></li>
+            <li><a href="/visual-kpi/setup-and-administration/installation/prepare-your-system/"><b>Prepare Your System</b><small>Visual KPI</small></a></li>
+            <li><a href="/visual-kpi/setup-and-administration/installation/install-visual-kpi-server-manager/"><b>Install Visual KPI Server Manager</b><small>Visual KPI</small></a></li>
+          </ul>
+        </div>
+        <div className="tph-task">
+          <h3>Connect your data</h3>
+          <ul>
+            <li><a href="/transpara-platform/setup/data-extractors/extractors/"><b>Extractors</b><small>Transpara platform</small></a></li>
+            <li><a href="/visual-kpi/setup-and-administration/interfaces/data-sources/"><b>Supported Data Sources</b><small>Visual KPI</small></a></li>
+            <li><a href="/visual-kpi/setup-and-administration/interfaces/configuring-interfaces/"><b>Configuration</b><small>Visual KPI interfaces</small></a></li>
+            <li><a href="/visual-kpi/setup-and-administration/interfaces/working-with-interfaces/odbc/"><b>ODBC Interface</b><small>Visual KPI</small></a></li>
+          </ul>
+        </div>
+        <div className="tph-task">
+          <h3>Build KPIs and dashboards</h3>
+          <ul>
+            <li><a href="/transpara-platform/getting-started/tmodel/"><b>tModel</b><small>Transpara platform</small></a></li>
+            <li><a href="/visual-kpi/visual-kpi-designer/authoring/kpis/kpis/"><b>KPIs</b><small>Visual KPI Designer</small></a></li>
+            <li><a href="/visual-kpi/visual-kpi-designer/authoring/charts/charts/"><b>Charts</b><small>Visual KPI Designer</small></a></li>
+            <li><a href="/visual-kpi/visual-kpi-designer/best-practices/"><b>Best Practices</b><small>Visual KPI Designer</small></a></li>
+          </ul>
+        </div>
+        <div className="tph-task">
+          <h3>Use it every day</h3>
+          <ul>
+            <li><a href="/transpara-platform/tview/working-with-ai/"><b>Working with AI</b><small>tView</small></a></li>
+            <li><a href="/transpara-platform/ai/agentic-monitoring-service/"><b>Agentic Monitoring Service</b><small>Transpara platform</small></a></li>
+            <li><a href="/visual-kpi/end-user/features/dashboards/"><b>Dashboards</b><small>Visual KPI</small></a></li>
+            <li><a href="/visual-kpi/reference/functions/"><b>Functions and Formulas</b><small>Visual KPI reference</small></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section className="tph-sec">
+    <div className="tph-wrap">
+      <h2 className="tph-sec-title">More help</h2>
+      <div className="tph-more">
+        <a href="https://www.transpara.com/release-notes/"><b>Release notes <span className="tph-arrow tph-out" aria-hidden="true"></span></b><span>What changed in each build, with new features and fixes. On transpara.com.</span></a>
+        <a href="https://www.transpara.com/training/"><b>Training <span className="tph-arrow tph-out" aria-hidden="true"></span></b><span>Free online courses.</span></a>
+        <a href="/faqs/"><b>FAQs <span className="tph-arrow" aria-hidden="true"></span></b><span>Short answers to common questions.</span></a>
+        <a href="https://www.transpara.com/support/"><b>Support <span className="tph-arrow tph-out" aria-hidden="true"></span></b><span>Reach the Transpara team.</span></a>
+      </div>
+    </div>
+  </section>
+
 </div>

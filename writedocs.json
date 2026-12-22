@@ -1,7 +1,7 @@
 {
   "$schema": "https://preview.writedocs.io/schema.json",
   "name": "Transpara Documentation",
-  "description": "Transpara Visual KPI documentation: connect industrial, business, and external data sources to build KPIs, dashboards, analytics, and alerts in one view.",
+  "description": "Transpara documentation: install, connect, build and run the Transpara platform and Visual KPI.",
   "domain": "docs.transpara.com",
   "styles": {
     "appearance": {
@@ -9,39 +9,139 @@
       "strict": true
     },
     "colors": {
-      "primary": "#669900"
+      "primary": "#14181A",
+      "text": "#14181A",
+      "dark": {
+        "primary": "#84CC16",
+        "text": "#F7F6F3"
+      }
     },
-    "logo": "/media/logo.png",
-    "favicon": "/media/favicon.ico",
+    "logo": {
+      "light": "/media/brand/transpara-logo-on-light.svg",
+      "dark": "/media/brand/transpara-logo-on-dark.svg",
+      "label": "Docs"
+    },
+    "favicon": "/media/brand/favicon.ico",
     "navbar": {
-      "light": "#ffffff",
-      "dark": "#000621"
+      "light": {
+        "background": "#F7F6F3",
+        "accent": "#14181A"
+      },
+      "dark": {
+        "background": "#14181A",
+        "accent": "#84CC16"
+      }
     },
     "background": {
-      "images": {
-        "light": "/media/circles-background.png"
+      "colors": {
+        "light": "#F7F6F3",
+        "dark": "#14181A"
       }
     },
     "fonts": {
-      "family": "Open Sans",
+      "family": "Instrument Sans",
       "heading": {
-        "family": "Raleway",
-        "weight": 700
+        "family": "Instrument Sans",
+        "weight": 600
+      },
+      "body": {
+        "family": "Instrument Sans",
+        "weight": 400
       }
+    },
+    "codeblocks": {
+      "light": "github-dark-default",
+      "dark": "github-dark-default"
     }
   },
   "navigation": {
     "tabs": [
       {
         "tab": "Home",
-        "icon": "house",
         "pages": [
           "index"
         ]
       },
       {
+        "tab": "Transpara platform",
+        "pages": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "transpara-platform/getting-started/overview",
+              "transpara-platform/getting-started/real-time-operational-intelligence",
+              "transpara-platform/getting-started/industrial-ai-for-real-time-operations",
+              "transpara-platform/getting-started/the-transpara-approach",
+              "transpara-platform/getting-started/how-the-platform-works",
+              "transpara-platform/getting-started/architecture",
+              "transpara-platform/getting-started/core-modules",
+              "transpara-platform/getting-started/tmodel"
+            ]
+          },
+          {
+            "group": "Setup",
+            "pages": [
+              "transpara-platform/setup/system-requirements",
+              "transpara-platform/setup/deployment",
+              {
+                "group": "Extractors",
+                "page": "transpara-platform/setup/data-extractors/extractors",
+                "pages": [
+                  "transpara-platform/setup/data-extractors/working-with-extractors",
+                  {
+                    "group": "Available Extractors",
+                    "page": "transpara-platform/setup/data-extractors/available-extractors/available-extractors",
+                    "pages": [
+                      "transpara-platform/setup/data-extractors/available-extractors/extractor-opc-da",
+                      "transpara-platform/setup/data-extractors/available-extractors/extractor-opc-hda",
+                      "transpara-platform/setup/data-extractors/available-extractors/extractor-opc-ua",
+                      "transpara-platform/setup/data-extractors/available-extractors/extractor-pi-sdk",
+                      "transpara-platform/setup/data-extractors/available-extractors/extractor-pi-rda"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "group": "tStudio",
+            "pages": [
+              "transpara-platform/tstudio/overview"
+            ]
+          },
+          {
+            "group": "tView",
+            "pages": [
+              "transpara-platform/tview/overview",
+              "transpara-platform/tview/activity-feed",
+              "transpara-platform/tview/collaboration",
+              "transpara-platform/tview/favorites",
+              "transpara-platform/tview/working-with-ai"
+            ]
+          },
+          {
+            "group": "AI",
+            "pages": [
+              "transpara-platform/ai/seeking-vs-surfacing",
+              "transpara-platform/ai/agentic-monitoring-service"
+            ]
+          },
+          {
+            "group": "tStore",
+            "pages": [
+              "transpara-platform/tstore/overview"
+            ]
+          },
+          {
+            "group": "tCalc",
+            "pages": [
+              "transpara-platform/tcalc/overview"
+            ]
+          }
+        ]
+      },
+      {
         "tab": "Visual KPI",
-        "icon": "gauge",
         "pages": [
           {
             "group": "Getting Started",
@@ -355,89 +455,114 @@
         ]
       },
       {
-        "tab": "Transpara platform",
-        "icon": "layout",
+        "tab": "Release notes",
+        "href": "https://www.transpara.com/release-notes/"
+      },
+      {
+        "tab": "Changelog",
         "pages": [
+          "changelog"
+        ],
+        "hidden": true
+      }
+    ]
+  },
+  "topbar": {
+    "links": [
+      {
+        "label": "Training",
+        "href": "https://www.transpara.com/training/"
+      },
+      {
+        "label": "Support",
+        "href": "https://www.transpara.com/support/"
+      },
+      {
+        "label": "transpara.com",
+        "href": "https://www.transpara.com/"
+      }
+    ]
+  },
+  "footer": {
+    "logo": {
+      "light": "/media/brand/transpara-logo-on-dark.svg",
+      "dark": "/media/brand/transpara-logo-on-dark.svg"
+    },
+    "columns": [
+      {
+        "title": "Documentation",
+        "links": [
           {
-            "group": "Getting Started",
-            "pages": [
-              "transpara-platform/getting-started/overview",
-              "transpara-platform/getting-started/real-time-operational-intelligence",
-              "transpara-platform/getting-started/industrial-ai-for-real-time-operations",
-              "transpara-platform/getting-started/the-transpara-approach",
-              "transpara-platform/getting-started/how-the-platform-works",
-              "transpara-platform/getting-started/architecture",
-              "transpara-platform/getting-started/core-modules",
-              "transpara-platform/getting-started/tmodel"
-            ]
+            "label": "Transpara platform",
+            "href": "/transpara-platform/getting-started/"
           },
           {
-            "group": "Setup",
-            "pages": [
-              "transpara-platform/setup/system-requirements",
-              "transpara-platform/setup/deployment",
-              {
-                "group": "Extractors",
-                "page": "transpara-platform/setup/data-extractors/extractors",
-                "pages": [
-                  "transpara-platform/setup/data-extractors/working-with-extractors",
-                  {
-                    "group": "Available Extractors",
-                    "page": "transpara-platform/setup/data-extractors/available-extractors/available-extractors",
-                    "pages": [
-                      "transpara-platform/setup/data-extractors/available-extractors/extractor-opc-da",
-                      "transpara-platform/setup/data-extractors/available-extractors/extractor-opc-hda",
-                      "transpara-platform/setup/data-extractors/available-extractors/extractor-opc-ua",
-                      "transpara-platform/setup/data-extractors/available-extractors/extractor-pi-sdk",
-                      "transpara-platform/setup/data-extractors/available-extractors/extractor-pi-rda"
-                    ]
-                  }
-                ]
-              }
-            ]
+            "label": "Visual KPI",
+            "href": "/visual-kpi/getting-started/what-is-visual-kpi/"
           },
           {
-            "group": "tStudio",
-            "pages": [
-              "transpara-platform/tstudio/overview"
-            ]
+            "label": "Release notes",
+            "href": "https://www.transpara.com/release-notes/"
           },
           {
-            "group": "tView",
-            "pages": [
-              "transpara-platform/tview/overview",
-              "transpara-platform/tview/activity-feed",
-              "transpara-platform/tview/collaboration",
-              "transpara-platform/tview/favorites",
-              "transpara-platform/tview/working-with-ai"
-            ]
+            "label": "Frequently Asked Questions",
+            "href": "/faqs/"
           },
           {
-            "group": "AI",
-            "pages": [
-              "transpara-platform/ai/seeking-vs-surfacing",
-              "transpara-platform/ai/agentic-monitoring-service"
-            ]
-          },
-          {
-            "group": "tStore",
-            "pages": [
-              "transpara-platform/tstore/overview"
-            ]
-          },
-          {
-            "group": "tCalc",
-            "pages": [
-              "transpara-platform/tcalc/overview"
-            ]
+            "label": "Glossary",
+            "href": "/glossary/"
           }
         ]
       },
       {
-        "tab": "Changelog",
-        "icon": "history",
-        "pages": [
-          "changelog"
+        "title": "Learn",
+        "links": [
+          {
+            "label": "Training",
+            "href": "https://www.transpara.com/training/"
+          },
+          {
+            "label": "News and events",
+            "href": "https://www.transpara.com/news-events/"
+          },
+          {
+            "label": "Software downloads",
+            "href": "https://www.transpara.com/software-downloads/"
+          }
+        ]
+      },
+      {
+        "title": "Get help",
+        "links": [
+          {
+            "label": "Support",
+            "href": "https://www.transpara.com/support/"
+          },
+          {
+            "label": "Talk to us",
+            "href": "https://www.transpara.com/contact-us/"
+          },
+          {
+            "label": "transpara.com",
+            "href": "https://www.transpara.com/"
+          }
+        ]
+      },
+      {
+        "title": "Legal",
+        "links": [
+          {
+            "label": "Privacy policy",
+            "href": "https://www.transpara.com/privacy-policy/"
+          },
+          {
+            "label": "Terms of use",
+            "href": "https://www.transpara.com/terms-of-use/"
+          },
+          {
+            "label": "Legal",
+            "href": "https://www.transpara.com/legal/"
+          }
         ]
       }
     ]
