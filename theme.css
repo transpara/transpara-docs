@@ -9,7 +9,23 @@
    start with "html" to outweigh them.
    ========================================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+/* Instrument Sans, the brand's own file (design system brand/fonts, OFL),
+   with the design system's face settings: the width and weight axes, and
+   size-adjust 103% so it matches the x-height the type sizes were set
+   for. WriteDocs loads the same file (styles.fonts.source in writedocs.json)
+   with a plain rule; this fuller one is the one text at 96% width or
+   narrower uses. */
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/media/fonts/InstrumentSans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 103%;
+}
 
 /* 1. Brand tokens, and WriteDocs' own variables mapped onto them ---------- */
 :root {
@@ -45,6 +61,18 @@ html[data-theme="light"] {
 html body {
   font-stretch: 96%;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Buttons and fields don't inherit type by default; they take the page's
+   font and its 96% width like every other word */
+html :where(button, input, select, textarea) {
+  font-family: inherit;
+  font-stretch: inherit;
+}
+
+/* Headings at 600, never 700 (brand) */
+html :where(h1, h2, h3, h4, h5, h6) {
+  font-weight: 600;
 }
 
 ::selection {
@@ -722,6 +750,19 @@ html .wd-footer {
   color: var(--tp-paper);
   border-top: 0;
   padding: 56px 0 40px;
+}
+
+/* The footer sits in the same frame as the header and the page */
+html .wd-footer-inner {
+  box-sizing: border-box;
+  max-width: 1360px;
+  padding: 40px;
+}
+
+@media (max-width: 860px) {
+  html .wd-footer-inner {
+    padding: 32px 20px;
+  }
 }
 
 html .wd-footer .wd-footer-brand {

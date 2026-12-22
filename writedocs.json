@@ -40,14 +40,8 @@
     },
     "fonts": {
       "family": "Instrument Sans",
-      "heading": {
-        "family": "Instrument Sans",
-        "weight": 600
-      },
-      "body": {
-        "family": "Instrument Sans",
-        "weight": 400
-      }
+      "source": "/media/fonts/InstrumentSans.woff2",
+      "format": "woff2"
     },
     "codeblocks": {
       "light": "github-dark-default",
