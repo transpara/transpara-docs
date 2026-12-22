@@ -338,15 +338,17 @@ html .wd-sidebar-col .wd-sidebar.wd-sidebar {
   padding: 28px 24px 64px 0;
 }
 
-/* Group labels: 14px, 700, 75% width, lined up with the page names */
-html .wd-nav-section-title {
+/* Group labels, lined up with the page names. Many are product names (tView,
+   tStudio, tCalc), so no capitals: they would turn tView into TVIEW. 14px
+   ink at 600, as in the 1.x theme */
+html .wd-nav-section-title.wd-nav-section-title {
   padding-left: 10px;
   margin-bottom: 12px;
   font-size: 14px;
-  font-weight: 700;
-  font-stretch: 75%;
-  letter-spacing: 0.08em;
-  color: var(--tp-g600);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--tp-ink);
 }
 
 html .wd-nav-depth-0 > li + .wd-nav-group,
