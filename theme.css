@@ -62,11 +62,63 @@ html body {
   background-color: var(--wd-background);
 }
 
+/* One frame for the header and the page (board: 1360px, 40px sides; 20px on
+   phones), so the logo lines up with the menu and the search box with "On
+   this page". Columns: menu 288px, 56px gaps, "On this page" 232px. */
+html .wd-topbar-inner,
+html .wd-shell {
+  box-sizing: border-box;
+  max-width: 1360px;
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+html .wd-shell {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+html .wd-sidebar-col {
+  width: 288px;
+}
+
+html .wd-toc-col {
+  width: 288px;
+  box-sizing: border-box;
+  padding-left: 56px;
+  border-left: 0;
+}
+
 /* Reading column held to a comfortable width */
-html .wd-article {
-  max-width: 860px;
+html .wd-article.wd-article {
+  box-sizing: border-box;
+  max-width: 916px;
+  padding: 28px 0 80px 56px;
   font-size: 17px;
   line-height: 1.55;
+}
+
+@media (max-width: 1180px) {
+  html .wd-sidebar-col {
+    width: 264px;
+  }
+
+  html .wd-article.wd-article {
+    max-width: 900px;
+    padding-left: 40px;
+  }
+}
+
+@media (max-width: 860px) {
+  html .wd-topbar-inner,
+  html .wd-shell {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  html .wd-article.wd-article {
+    padding: 20px 0 64px;
+  }
 }
 
 /* Headings: 600, narrowed. 40px titles: docs titles run long and sit in a
@@ -135,15 +187,111 @@ html .wd-article li::marker {
 
 /* 3. Topbar ----------------------------------------------------------------- */
 
-/* The current tab: ink text, a 2px ink bar (the accent is set in writedocs.json) */
+/* Brand row: 64px tall. A hairline divides the logo from "Docs" */
+html .wd-topbar-row-brand .wd-topbar-inner {
+  min-height: 64px;
+  padding-top: 0;
+  padding-bottom: 0;
+  gap: 24px;
+}
+
+html .wd-topbar-brand {
+  gap: 14px;
+}
+
+html .wd-topbar-brand img {
+  height: 30px;
+  width: auto;
+}
+
+html .wd-topbar-brand span {
+  padding-left: 14px;
+  border-left: 1px solid var(--tp-line);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--tp-g600);
+}
+
+/* Search: kept where and as small as WriteDocs has it (Robert, Dec 22), in
+   the field style of the design system: white, a 1px Muted edge, 4px
+   corners, an ink edge on hover */
+html .wd-search-trigger {
+  height: 36px;
+  max-width: 220px;
+  padding: 0 10px 0 12px;
+  gap: 10px;
+  background: var(--tp-white);
+  border: 1px solid var(--tp-muted);
+  border-radius: 4px;
+  color: var(--tp-muted);
+  font-size: 15px;
+}
+
+html .wd-search-trigger:hover {
+  border-color: var(--tp-ink);
+  background: var(--tp-white);
+}
+
+html .wd-search-trigger svg {
+  color: var(--tp-ink);
+}
+
+html .wd-search-kbd {
+  border-radius: 2px;
+  border-color: var(--tp-line);
+}
+
+/* Tabs: plain text, 28px apart, lined up with the logo. Hover only darkens
+   the text; the current tab is ink at 600 over a 2px ink bar (the accent is
+   set in writedocs.json) */
+html .wd-topbar-row-tabs .wd-topbar-inner {
+  padding-top: 0;
+}
+
+html .wd-topbar-tabs {
+  gap: 28px;
+}
+
 html .wd-tab-link {
+  padding: 10px 0 11px;
+  border-radius: 0;
   font-size: 15px;
   font-weight: 500;
   color: var(--tp-g600);
 }
 
 html .wd-tab-link:hover {
+  background: none;
   color: var(--tp-ink);
+}
+
+@media (max-width: 860px) {
+  html .wd-topbar-row-brand .wd-topbar-inner {
+    min-height: 56px;
+    gap: 8px;
+  }
+
+  html .wd-topbar-brand {
+    gap: 10px;
+  }
+
+  html .wd-topbar-brand img {
+    height: 26px;
+  }
+
+  html .wd-topbar-brand span {
+    padding-left: 10px;
+    font-size: 15px;
+  }
+
+  html .wd-search-trigger {
+    max-width: none;
+  }
+
+  html .wd-topbar-tabs {
+    gap: 22px;
+  }
 }
 
 html .wd-tab-link.active {
@@ -181,8 +329,19 @@ html .wd-topbar-links a:hover {
 
 /* 4. Sidebar --------------------------------------------------------------- */
 
-/* Group labels: 14px, 700, 75% width */
+/* The menu scrolls with the page, with no scroll bar of its own */
+html .wd-sidebar-col .wd-sidebar.wd-sidebar {
+  position: static;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  padding: 28px 24px 64px 0;
+}
+
+/* Group labels: 14px, 700, 75% width, lined up with the page names */
 html .wd-nav-section-title {
+  padding-left: 10px;
+  margin-bottom: 12px;
   font-size: 14px;
   font-weight: 700;
   font-stretch: 75%;
@@ -190,14 +349,52 @@ html .wd-nav-section-title {
   color: var(--tp-g600);
 }
 
-html .wd-nav-list li a,
-html .wd-nav-list li summary {
-  color: var(--tp-g600);
-  font-size: 15px;
-  border-radius: 4px;
+html .wd-nav-depth-0 > li + .wd-nav-group,
+html .wd-nav-depth-0 > .wd-nav-group + li {
+  margin-top: 28px;
 }
 
-html .wd-nav-list li a:hover,
+/* No line beside a group's pages; only an opened sub-group gets one */
+html .wd-nav-depth-1 {
+  border-left: 0;
+  margin-left: 0;
+}
+
+html .wd-nav-depth-2,
+html .wd-nav-depth-3 {
+  margin: 2px 0 6px 10px;
+  padding-left: 10px;
+  border-left: 1px solid var(--tp-line);
+}
+
+html .wd-nav-list li a,
+html .wd-nav-list li summary {
+  min-height: 34px;
+  box-sizing: border-box;
+  padding: 5px 10px;
+  margin: 0;
+  color: var(--tp-g600);
+  font-size: 15px;
+  line-height: 1.35;
+  border-radius: 4px;
+  border-left: 0;
+}
+
+html .wd-nav-list li a:not(summary a):hover,
+html .wd-nav-list li a.active:not(summary a),
+html .wd-nav-list li summary:hover,
+html .wd-nav-list li summary.active,
+html .wd-nav-collapsible summary.active {
+  border-left: 0;
+}
+
+/* A page name inside a group's row is part of the row, not a second box */
+html .wd-nav-collapsible summary a {
+  min-height: 0;
+  padding: 0;
+}
+
+html .wd-nav-list li a:not(summary a):hover,
 html .wd-nav-list li summary:hover {
   color: var(--tp-ink);
   background: var(--tp-mist);
@@ -231,14 +428,68 @@ html .wd-nav-list li summary.active a {
   font-weight: 600;
 }
 
-/* On this page */
+/* On this page: no line beside it (see the frame above), 14px links */
+html .wd-toc.wd-toc {
+  padding: 32px 0;
+  font-size: 14px;
+}
+
 html .wd-toc-item a {
   color: var(--tp-g600);
+  line-height: 1.4;
 }
 
 html .wd-toc-item a:hover,
 html .wd-toc-item a.active {
   color: var(--tp-ink);
+}
+
+html .wd-toc-item a.active {
+  font-weight: 600;
+}
+
+html .wd-toc.wd-toc.wd-toc ul {
+  border-left: 0;
+  padding-left: 0;
+}
+
+html .wd-toc.wd-toc .wd-toc-item a {
+  border-left: 0;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+html .wd-toc.wd-toc .wd-toc-level-3 a {
+  padding-left: 14px;
+}
+
+/* Corners from the design system: 4px on buttons, tags and the items of a
+   menu, 8px on the menu itself (4px item + 4px gap) */
+html .wd-mobile-menu-toggle,
+html .wd-topbar-links-toggle,
+html .wd-dropdown-menu-panel a,
+html .wd-copy-page-item.wd-copy-page-item,
+html .wd-tag.wd-tag {
+  border-radius: 4px;
+}
+
+html .wd-copy-page-split.wd-copy-page-split {
+  border-radius: 4px;
+}
+
+html .wd-copy-page-primary.wd-copy-page-primary {
+  border-radius: 4px 0 0 4px;
+}
+
+/* The search window is a dialog: 8px corners, the design system's light
+   dialog shadow */
+html .wd-search-modal.wd-search-modal {
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(27, 30, 34, 0.22);
+}
+
+html .wd-search-esc.wd-search-esc {
+  border-radius: 4px;
 }
 
 /* Breadcrumbs */
