@@ -822,3 +822,54 @@ img.png-font {
   width: auto;
   white-space: normal;
 }
+
+/* 7. Ask AI ----------------------------------------------------------------- */
+
+/* The DocsBot button, through the part it exposes, as on the board: a lime
+   button with ink text and a 1px ink edge, 4px corners, a soft shadow; Green
+   69 on hover, no zoom. The icon (the brand AI icon) and the phone layout
+   (icon only) are set inside the widget by ask-ai.js. The chat window itself
+   is a separate redesign (Robert, Dec 22). */
+#docsbotai-root::part(button) {
+  right: 24px;
+  bottom: 20px;
+  height: 48px;
+  box-sizing: border-box;
+  padding: 0 20px;
+  gap: 0;
+  border: 1px solid var(--tp-ink);
+  border-radius: 4px;
+  background: var(--tp-lime);
+  color: var(--tp-ink);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 6px 20px rgba(20, 24, 26, 0.18);
+  transform: none;
+  transition: background-color 0.15s;
+}
+
+#docsbotai-root::part(button):hover {
+  background: var(--tp-g69);
+  transform: none;
+}
+
+#docsbotai-root::part(button):active {
+  transform: none;
+  box-shadow: 0 6px 20px rgba(20, 24, 26, 0.18);
+}
+
+#docsbotai-root::part(button):focus-visible {
+  outline: 2px solid var(--tp-ink);
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  #docsbotai-root::part(button) {
+    right: 16px;
+    width: 48px;
+    padding: 0;
+    justify-content: center;
+  }
+}
