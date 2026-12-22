@@ -5,10 +5,12 @@
    Paper and Ink grounds, Instrument Sans, ink links with a Green 69 underline,
    4px control corners and 8px container corners, no shadows on cards.
    Loaded by WriteDocs after its own CSS (as src/css/_custom.css).
+   Layout and details follow Option C of the docs redesign board (draft 2,
+   Dec 17): search first, platform weighted, light only, ink footer.
    ========================================================================== */
 
 /* 1. Fonts ---------------------------------------------------------------- */
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Sans:wght@600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Sans:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap");
 
 /* 2. Brand tokens --------------------------------------------------------- */
 :root {
@@ -49,7 +51,8 @@
   --tp-band: var(--tp-ink);
   --tp-code-bg: var(--tp-ink);
   --tp-code-edge: rgba(255, 255, 255, 0.08);
-  --tp-warning-bg: #fcefd9;
+  --tp-warning-bg: #fbf4d4;
+  --tp-warning-edge: #e2cc6b;
   --tp-danger-bg: #fbe5e4;
   /* Callout icons: darker on light tints so the icon reaches 3:1 */
   --tp-icon-warning-color: #b86e00;
@@ -58,7 +61,7 @@
 
   --tp-font: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --tp-font-module: "DM Sans", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  --tp-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  --tp-mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
 
   /* Rounded status icons (marketing brand/decisions/2026-10-29-status-icons-rounded.md) */
   --tp-icon-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 11v5' stroke-width='1.8'/%3E%3Cpath d='M12 7.9h.01' stroke-width='1.8'/%3E%3C/svg%3E");
@@ -89,6 +92,7 @@ html[data-theme="dark"] {
   --tp-code-bg: var(--tp-g800);
   --tp-code-edge: rgba(255, 255, 255, 0.06);
   --tp-warning-bg: rgba(239, 159, 39, 0.16);
+  --tp-warning-edge: rgba(239, 159, 39, 0.4);
   --tp-danger-bg: rgba(226, 75, 74, 0.18);
   --tp-icon-warning-color: var(--tp-warning);
   --tp-icon-ok-color: var(--tp-ontarget);
@@ -259,10 +263,27 @@ body {
 }
 
 .markdown h1 {
-  --ifm-h1-font-size: clamp(2.125rem, 1.6rem + 1.6vw, 3rem) !important;
+  /* 40px: docs titles run long and sit in a narrower column than the website's */
+  --ifm-h1-font-size: 2.5rem !important;
   font-stretch: 88%;
-  line-height: 1.08;
-  letter-spacing: -0.015em;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+}
+
+@media (max-width: 860px) {
+  .markdown h1 {
+    --ifm-h1-font-size: 2.125rem !important;
+  }
+}
+
+/* Reading column: held to a comfortable width */
+.theme-doc-markdown.markdown {
+  max-width: 860px;
+}
+
+.markdown .lead,
+.markdown > p:first-of-type {
+  text-wrap: pretty;
 }
 
 .markdown h2 {
@@ -430,6 +451,35 @@ html .video_container {
   font-weight: 600;
   background-color: transparent !important;
   border-radius: 0 !important;
+  border-bottom: 2px solid var(--tp-text) !important;
+}
+
+/* Links that leave the docs (Release notes, transpara.com) carry an out arrow */
+.navbar_external_link::after,
+.navbar__item.wd_navbar_link_only[href="https://www.transpara.com/"]::after {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-left: 5px;
+  background-color: var(--tp-muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 16L18 6M10 6h8v8'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 16L18 6M10 6h8v8'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Training, Support, transpara.com: plain ink links, green underline on hover */
+html .navbar__item.wd_navbar_link_only {
+  color: var(--tp-text) !important;
+  font-size: 15px !important;
+  font-weight: 500;
+  padding: 6px 10px !important;
+}
+
+html .navbar__item.wd_navbar_link_only:hover {
+  text-decoration: underline !important;
+  text-decoration-color: var(--tp-accent) !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 4px;
 }
 
 /* Search field: white field, 1px Muted edge, 4px corners */
@@ -495,6 +545,27 @@ html [class*="searchHint"] {
   font-weight: 600;
 }
 
+/* The current page: white block, hairline edge, green dot at the end */
+html .theme-doc-sidebar-menu a.menu__link[aria-current="page"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--tp-raised) !important;
+  box-shadow: inset 0 0 0 1px var(--tp-hairline);
+  border-radius: 4px;
+}
+
+html .theme-doc-sidebar-menu a.menu__link[aria-current="page"]::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tp-g69);
+}
+
+
 /* TOC */
 .table-of-contents__link {
   color: var(--tp-text-2);
@@ -538,24 +609,140 @@ html [class*="searchHint"] {
   font-weight: 600;
 }
 
-/* Footer */
-.footer {
-  background-color: transparent;
-  color: var(--tp-text-2);
+/* Footer: an ink band with the logo, three link columns and a legal row.
+   Its markup is footer.copyright in config.json; WriteDocs puts
+   "Copyright © year | " in front of it, which font-size 0 hides. */
+html .footer {
+  --tp-text: var(--tp-paper);
+  --tp-accent: var(--tp-lime);
+  --tp-focus: var(--tp-lime);
+  margin: 0;
+  padding: 56px 0 32px;
+  background-color: var(--tp-ink);
+  color: var(--tp-paper);
 }
 
-.footer::before {
-  background: var(--tp-hairline);
+html .footer::before {
+  display: none;
 }
 
-/* The platform sets 10px; 14px is the brand's small size */
+html .footer .container {
+  max-width: 1360px;
+  padding: 0 40px;
+}
+
+html .footer__bottom {
+  text-align: left !important;
+}
+
 html .footer__copyright {
-  font-size: 14px !important;
+  font-size: 0 !important;
+  line-height: 0;
+  color: var(--tp-paper);
+}
+
+.tp-foot {
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.tp-foot-cols {
+  display: grid;
+  grid-template-columns: 1.3fr repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.tp-foot-logo {
+  display: block;
+  width: 146px;
+  height: 32px;
+  background: url("../../static/media/brand/transpara-logo-on-dark.svg") left center / contain no-repeat;
+}
+
+.tp-foot-tag {
+  margin: 12px 0 0;
+  font-size: 17px;
+  color: var(--tp-paper);
+}
+
+.tp-foot-label {
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 700;
+  font-stretch: 75%;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--tp-border);
+}
+
+.tp-foot ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html .footer .tp-foot a {
+  color: var(--tp-paper);
+  text-decoration: none;
+}
+
+html .footer .tp-foot a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--tp-lime);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.tp-foot-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--tp-g800);
+  font-size: 14px;
+  color: var(--tp-border);
+}
+
+.tp-foot-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+@media (max-width: 860px) {
+  html .footer .container {
+    padding: 0 20px;
+  }
+
+  .tp-foot-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tp-foot-cols > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .tp-foot ul {
+    gap: 0;
+  }
+
+  html .footer .tp-foot ul a,
+  html .footer .tp-foot-legal a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 
 /* Pagination */
 .pagination-nav__link {
-  border: 1px solid var(--tp-hairline);
+  border: 1px solid transparent;
   border-radius: 8px;
   background: var(--tp-raised);
 }
@@ -566,10 +753,12 @@ html .footer__copyright {
 
 /* 6. Content components --------------------------------------------------- */
 
-/* Callouts: brand notice pattern. Tinted ground, round icon, ink text, no side stripe.
-   Green grounds are not allowed, so tip/success use the quiet fill with a green icon. */
+/* Callouts: white panel with a hairline, round icon, ink text, no side stripe.
+   The icon and the tint carry the meaning: warnings are yellow, danger red.
+   Green grounds are not allowed, so tip/success keep white with a green icon. */
 html .theme-admonition {
-  --callout-bg: var(--tp-quiet);
+  --callout-bg: var(--tp-raised);
+  --callout-edge: var(--tp-hairline);
   --callout-icon-color: var(--tp-text-2);
   --callout-mask: var(--tp-icon-info);
   --ifm-alert-background-color: var(--callout-bg);
@@ -578,10 +767,10 @@ html .theme-admonition {
   --ifm-code-background: rgba(127, 127, 127, 0.14);
   background-color: var(--callout-bg) !important;
   color: var(--tp-text);
-  border: 0 !important;
+  border: 1px solid var(--callout-edge) !important;
   border-radius: 8px;
   box-shadow: none;
-  padding: 16px 24px;
+  padding: 18px 20px;
   gap: 8px;
 }
 
@@ -610,7 +799,7 @@ html .theme-admonition p:last-child {
 }
 
 html .theme-admonition [class*="admonitionContent"] {
-  margin-left: 28px;
+  margin-left: 32px;
 }
 
 html .theme-admonition [class*="admonitionIcon"] {
@@ -626,9 +815,9 @@ html .theme-admonition [class*="admonitionIcon"] > img {
 html .theme-admonition [class*="admonitionIcon"]::before {
   content: "";
   display: block;
-  width: 20px;
-  height: 20px;
-  flex: 0 0 20px;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
   background-color: var(--callout-icon-color);
   -webkit-mask: var(--callout-mask) center / contain no-repeat;
   mask: var(--callout-mask) center / contain no-repeat;
@@ -645,12 +834,14 @@ html .theme-admonition-tip {
 
 html .theme-admonition-warning {
   --callout-bg: var(--tp-warning-bg);
+  --callout-edge: var(--tp-warning-edge);
   --callout-icon-color: var(--tp-icon-warning-color);
   --callout-mask: var(--tp-icon-warning);
 }
 
 html .theme-admonition-danger {
   --callout-bg: var(--tp-danger-bg);
+  --callout-edge: #f0b9b8;
   --callout-icon-color: var(--tp-icon-alarm-color);
   --callout-mask: var(--tp-icon-alarm);
 }
@@ -662,6 +853,7 @@ html .theme-admonition-transpara {
   --tp-accent: var(--tp-lime);
   --tp-focus: var(--tp-lime);
   --callout-bg: var(--tp-band);
+  --callout-edge: var(--tp-band);
   --ifm-code-background: rgba(255, 255, 255, 0.1);
 }
 
@@ -729,13 +921,15 @@ html .wd_cards_container {
   gap: 24px;
 }
 
-/* Tables: white on paper, a hairline between rows, no vertical lines */
+/* Tables: open columns under one ink line, a hairline between rows,
+   no box, no vertical lines, numbers in tabular figures */
 .markdown table {
-  border-collapse: separate;
-  border-spacing: 0;
+  border-collapse: collapse;
   border: 0;
-  border-radius: 8px;
-  background: var(--tp-raised);
+  border-top: 1px solid var(--tp-text);
+  border-radius: 0;
+  background: transparent;
+  font-size: 15px;
 }
 
 .markdown table tr {
@@ -746,32 +940,21 @@ html .wd_cards_container {
 .markdown table th,
 .markdown table td {
   border: 0;
-  border-bottom: 1px solid var(--tp-hairline-raised);
-  padding: 12px 16px;
-}
-
-.markdown table tbody tr:last-child td {
-  border-bottom: 0;
+  border-bottom: 1px solid var(--tp-hairline);
+  padding: 9px 20px 9px 0;
+  text-align: left;
 }
 
 .markdown table thead th {
-  background: var(--tp-quiet);
-  color: var(--tp-text-2);
+  background: transparent;
+  color: var(--tp-text);
   font-family: var(--tp-font);
-  font-size: 13px;
-  font-weight: 700;
-  font-stretch: 75%;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border-bottom: 0;
-}
-
-.markdown table thead th:first-child {
-  border-top-left-radius: 8px;
-}
-
-.markdown table thead th:last-child {
-  border-top-right-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
 
 .markdown table td {
@@ -782,6 +965,15 @@ html .wd_cards_container {
   font-variant-numeric: tabular-nums;
 }
 
+/* The platform's table wrapper paints its own frame */
+html .markdown [class*="table_wrapper"],
+html .markdown .table-wrapper {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
 /* Code */
 p code,
 span code,
@@ -789,11 +981,11 @@ li code,
 td code,
 .col--7 code,
 .markdown :not(pre) > code {
-  background-color: var(--tp-quiet);
+  background-color: var(--tp-raised);
   color: var(--tp-text);
-  border: 0;
+  border: 1px solid var(--tp-hairline);
   border-radius: 4px;
-  padding: 0.1em 0.35em;
+  padding: 1px 5px;
   font-family: var(--tp-mono);
   font-size: 0.88em;
 }

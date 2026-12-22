@@ -4,22 +4,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Transpara Documentation</title>
+  <title>Transpara documentation</title>
   <style>
-    /* Transpara Docs homepage
-       Brand: transpara/marketing brand/decisions (Paper and Ink, Steady spacing,
-       Balanced type, Crisp corners, rings from the dot).
+    /* Transpara Docs homepage, Option C of the redesign board (draft 2, Dec 17):
+       search first, platform weighted. An ink search band with shortcuts, then
+       the platform in a large panel with its modules and Visual KPI in a smaller
+       one beside it, then tasks and more help.
        Colors come from the --tp-* tokens defined in custom.css.
        Everything is scoped under .tp-home because this CSS loads globally. */
 
     .tp-home {
-      --tph-page: 1120px;
-      --tph-gutter: 24px;
-      --tph-section: 112px;
-      --tph-hero-top: 72px;
+      --tph-page: 1280px;
+      --tph-gutter: 40px;
       background: var(--tp-ground);
       color: var(--tp-text);
       font-family: var(--tp-font);
+      font-size: 17px;
+      line-height: 1.55;
       overflow-x: hidden;
     }
 
@@ -31,8 +32,21 @@
     .tp-home h1,
     .tp-home h2,
     .tp-home h3,
-    .tp-home p {
+    .tp-home p,
+    .tp-home ul {
       margin: 0;
+    }
+
+    .tp-home ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .tp-home h1,
+    .tp-home h2,
+    .tp-home h3 {
+      font-weight: 600;
+      text-wrap: balance;
     }
 
     .tp-home .tph-wrap {
@@ -40,27 +54,27 @@
       margin: 0 auto;
       padding: 0 var(--tph-gutter);
       position: relative;
-      z-index: 1;
     }
 
-    /* Light and dark artwork */
-    .tp-home .tph-dark {
-      display: none;
+    .tp-home :focus-visible {
+      outline: 2px solid var(--tp-focus);
+      outline-offset: 2px;
     }
 
-    html[data-theme="dark"] .tp-home .tph-light {
-      display: none;
+    /* Links in running text: ink words, Green 69 underline, ink on hover */
+    .tp-home .tph-tl {
+      text-decoration: underline;
+      text-decoration-color: var(--tp-accent);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
     }
 
-    html[data-theme="dark"] .tp-home .tph-dark {
-      display: block;
+    .tp-home .tph-tl:hover {
+      text-decoration-color: currentColor;
     }
 
     /* Group label: 14px, 700, capitals, 75% width, +8% tracking */
     .tp-home .tph-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
       font-size: 14px;
       font-weight: 700;
       font-stretch: 75%;
@@ -70,398 +84,525 @@
       color: var(--tp-text-2);
     }
 
-    /* One brand device per view: the rings in the hero, the full stop on the band */
-    .tp-home .tph-period {
-      color: var(--tp-accent);
-    }
-
-    /* Hero */
+    /* 1. Ink search band ------------------------------------------------- */
     .tp-home .tph-hero {
+      --tp-text: var(--tp-paper);
+      --tp-text-2: var(--tp-border);
+      --tp-accent: var(--tp-lime);
+      --tp-focus: var(--tp-lime);
       position: relative;
       overflow: hidden;
-      padding: var(--tph-hero-top) 0 var(--tph-section);
+      background: var(--tp-ink);
+      color: var(--tp-paper);
+    }
+
+    .tp-home .tph-hero .tph-wrap {
+      padding-top: 80px;
+      padding-bottom: 80px;
     }
 
     .tp-home .tph-rings {
       position: absolute;
-      right: -260px;
-      top: -150px;
-      width: 820px;
-      height: 820px;
-      z-index: 0;
+      right: -250px;
+      top: 50%;
+      width: 800px;
+      height: 800px;
+      transform: translateY(-50%);
       pointer-events: none;
       user-select: none;
     }
 
-    .tp-home .tph-hero-inner {
-      display: grid;
-      gap: 24px;
-      justify-items: start;
-    }
-
     .tp-home .tph-hero-title {
-      max-width: 760px;
-      font-size: 72px;
-      font-weight: 600;
+      position: relative;
+      font-size: 56px;
       font-stretch: 88%;
-      line-height: 1.03;
+      line-height: 1.05;
       letter-spacing: -0.015em;
-      color: var(--tp-text);
+      color: var(--tp-paper);
     }
 
     .tp-home .tph-lead {
-      max-width: 620px;
+      position: relative;
+      max-width: 600px;
+      margin: 20px 0 32px;
       font-size: 20px;
       line-height: 1.5;
-      color: var(--tp-text-2);
     }
 
-    .tp-home .tph-actions {
+    /* Search field: white, 1px edge, 4px corners, lime button inside */
+    .tp-home .tph-search {
+      position: relative;
       display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-top: 16px;
+      align-items: center;
+      gap: 12px;
+      max-width: 600px;
+      height: 56px;
+      padding: 0 4px 0 16px;
+      background: var(--tp-white);
+      border: 1px solid var(--tp-white);
+      border-radius: 4px;
     }
 
-    /* Buttons: Crisp, 4px corners, 15px/600 */
-    .tp-home .tph-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 56px;
+    .tp-home .tph-search:focus-within {
+      box-shadow: 0 0 0 2px var(--tp-ink), 0 0 0 4px var(--tp-lime);
+    }
+
+    .tp-home .tph-search-icon {
+      flex: none;
+      width: 20px;
+      height: 20px;
+      background-color: var(--tp-ink);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E") center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    .tp-home .tph-search input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      border: 0;
+      background: none;
+      font: inherit;
+      font-size: 17px;
+      color: var(--tp-ink);
+      outline: none;
+    }
+
+    .tp-home .tph-search input::placeholder {
+      color: var(--tp-g600);
+      opacity: 1;
+    }
+
+    .tp-home .tph-search input::-webkit-search-cancel-button {
+      display: none;
+    }
+
+    .tp-home .tph-search button {
+      flex: none;
+      height: 46px;
       padding: 0 24px;
+      border: 1px solid var(--tp-ink);
       border-radius: 4px;
+      background: var(--tp-lime);
+      color: var(--tp-ink);
+      font: inherit;
       font-size: 15px;
       font-weight: 600;
       line-height: 1;
-      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
     }
 
-    .tp-home .tph-btn-primary {
-      background: var(--tp-strong);
-      color: var(--tp-on-strong);
+    .tp-home .tph-search button:hover {
+      background: var(--tp-g69);
     }
 
-    .tp-home .tph-btn-primary:hover {
-      background: var(--tp-strong-hover);
-      color: var(--tp-on-strong);
+    .tp-home .tph-search button:focus-visible {
+      outline-color: var(--tp-ink);
+      outline-offset: -4px;
     }
 
-    .tp-home .tph-btn-secondary {
-      box-shadow: inset 0 0 0 1px var(--tp-text);
-      color: var(--tp-text);
+    .tp-home .tph-ask {
+      position: relative;
+      margin-top: 16px;
+      color: var(--tp-border);
     }
 
-    .tp-home .tph-btn-secondary:hover {
-      box-shadow: inset 0 0 0 2px var(--tp-text);
+    /* Shortcut rows: a label, then outlined chips */
+    .tp-home .tph-quick {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      max-width: 860px;
+      margin-top: 28px;
     }
 
-    .tp-home .tph-btn:focus-visible,
-    .tp-home .tph-card:focus-visible,
-    .tp-home .tph-band a:focus-visible {
-      outline: 2px solid var(--tp-focus);
-      outline-offset: 2px;
+    .tp-home .tph-quick + .tph-quick {
+      margin-top: 12px;
     }
 
-    /* Sections */
-    .tp-home .tph-section {
-      padding: 0 0 var(--tph-section);
+    .tp-home .tph-quick .tph-label {
+      flex: none;
+      width: 112px;
+      color: var(--tp-border);
     }
 
-    .tp-home .tph-section-head {
-      display: grid;
-      gap: 16px;
-      margin-bottom: 40px;
+    .tp-home .tph-quick a {
+      display: inline-flex;
+      align-items: center;
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid #5a5d5e;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--tp-paper);
+      transition: border-color 0.15s ease;
     }
 
-    .tp-home .tph-section-title {
+    .tp-home .tph-quick a:hover {
+      border-color: var(--tp-paper);
+    }
+
+    /* 2. Sections -------------------------------------------------------- */
+    .tp-home .tph-sec {
+      padding: 64px 0;
+    }
+
+    .tp-home .tph-sec + .tph-sec {
+      padding-top: 0;
+    }
+
+    .tp-home .tph-sec-title {
+      margin-bottom: 28px;
       font-size: 36px;
-      font-weight: 600;
       font-stretch: 88%;
       line-height: 1.1;
       letter-spacing: -0.01em;
-      color: var(--tp-text);
     }
 
-    /* Cards: white on paper, 8px corners, no shadow, 1px ink edge on hover */
-    .tp-home .tph-card {
+    /* Product panels: white on paper, 8px corners, 1px ink edge on hover */
+    .tp-home .tph-split {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .tp-home .tph-prod {
+      position: relative;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 20px;
+      padding: 32px;
       background: var(--tp-raised);
       border-radius: 8px;
       box-shadow: inset 0 0 0 1px transparent;
       transition: box-shadow 0.15s ease;
     }
 
-    .tp-home .tph-card:hover {
-      box-shadow: inset 0 0 0 1px var(--tp-text);
+    .tp-home .tph-prod:hover {
+      box-shadow: inset 0 0 0 1px var(--tp-ink);
     }
 
-    .tp-home .tph-card p {
-      color: var(--tp-text-2);
-    }
-
-    /* Products */
-    .tp-home .tph-products {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .tp-home .tph-product {
-      padding: 32px;
-      gap: 16px;
-    }
-
-    .tp-home .tph-product-head {
+    .tp-home .tph-prod-head {
       display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 16px;
       min-height: 40px;
     }
 
-    .tp-home .tph-product-mark {
+    .tp-home .tph-prod h2 {
+      font-size: 28px;
+      font-stretch: 88%;
+      line-height: 1.15;
+    }
+
+    .tp-home .tph-prod.tph-small h2 {
+      font-size: 22px;
+    }
+
+    /* The whole panel is one link target, through its title */
+    .tp-home .tph-prod h2 a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+    }
+
+    .tp-home .tph-prod h2 a:focus-visible {
+      outline: 0;
+    }
+
+    .tp-home .tph-prod h2 a:focus-visible::after {
+      outline: 2px solid var(--tp-focus);
+      outline-offset: 2px;
+    }
+
+    .tp-home .tph-prod-logo {
       height: 34px;
       width: auto;
     }
 
-    .tp-home .tph-product-logo {
-      height: 36px;
-      width: auto;
+    .tp-home .tph-small .tph-prod-logo {
+      height: 20px;
     }
 
-    .tp-home .tph-product-title {
-      font-size: 22px;
+    .tp-home .tph-prod > p {
+      max-width: 52ch;
+    }
+
+    /* Links inside a panel sit above the panel's own link */
+    .tp-home .tph-mods,
+    .tp-home .tph-list,
+    .tp-home .tph-more-l {
+      position: relative;
+      z-index: 1;
+    }
+
+    .tp-home .tph-mods {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 32px;
+      border-top: 1px solid var(--tp-line);
+    }
+
+    .tp-home .tph-mod {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: 0 14px;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--tp-line);
+    }
+
+    .tp-home .tph-mod img {
+      width: 32px;
+      height: 32px;
+      display: block;
+    }
+
+    .tp-home .tph-mod b {
+      display: block;
+      font-size: 17px;
       font-weight: 600;
       line-height: 1.25;
     }
 
-    .tp-home .tph-product p {
-      font-size: 17px;
-      line-height: 1.55;
-    }
-
-    .tp-home .tph-more {
-      margin-top: auto;
-      align-self: flex-start;
-      font-size: 15px;
-      font-weight: 600;
-      text-decoration: underline;
-      text-decoration-color: var(--tp-accent);
-      text-decoration-thickness: 2px;
-      text-underline-offset: 4px;
-    }
-
-    .tp-home .tph-card:hover .tph-more {
-      text-decoration-color: var(--tp-text);
-    }
-
-    /* Modules */
-    .tp-home .tph-modules {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .tp-home .tph-module {
-      padding: 24px;
-    }
-
-    .tp-home .tph-module-icon {
-      width: 40px;
-      height: 40px;
-    }
-
-    .tp-home .tph-module-name {
-      font-family: var(--tp-font-module);
-      font-size: 18px;
-      font-weight: 600;
-      line-height: 1.25;
-      color: var(--tp-text);
-    }
-
-    /* The green t: Green 60 on light (ratified for the thin module-name t), lime on dark */
-    .tp-home .tph-t {
-      color: #5d9202;
-    }
-
-    html[data-theme="dark"] .tp-home .tph-t {
-      color: var(--tp-lime);
-    }
-
-    .tp-home .tph-module p {
-      font-size: 15px;
-      line-height: 1.5;
-    }
-
-    /* Visual KPI quick links */
-    .tp-home .tph-links {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .tp-home .tph-link {
-      padding: 24px;
-      gap: 8px;
-    }
-
-    .tp-home .tph-link-title {
-      font-size: 17px;
-      font-weight: 600;
-      line-height: 1.3;
-      color: var(--tp-text);
-    }
-
-    .tp-home .tph-link p {
+    .tp-home .tph-mod-txt > span {
+      display: block;
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.45;
+      color: var(--tp-g600);
     }
 
-    /* Ink band: full width, square corners */
-    .tp-home .tph-band {
-      --tp-text: var(--tp-paper);
-      --tp-text-2: var(--tp-border);
-      --tp-accent: var(--tp-lime);
-      --tp-focus: var(--tp-lime);
-      background: var(--tp-band);
-      color: var(--tp-paper);
-      padding: 72px 0;
-    }
-
-    .tp-home .tph-band-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr));
-      gap: 48px;
-      align-items: start;
-    }
-
-    .tp-home .tph-band-title {
-      color: var(--tp-paper);
-      font-size: 36px;
-      font-weight: 600;
-      font-stretch: 88%;
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-    }
-
-    .tp-home .tph-band-item {
-      display: grid;
-      gap: 8px;
-    }
-
-    .tp-home .tph-band-item a {
-      font-size: 17px;
-      font-weight: 600;
-      justify-self: start;
+    .tp-home .tph-mod:hover b,
+    .tp-home .tph-list a:hover span {
       text-decoration: underline;
       text-decoration-color: var(--tp-accent);
       text-decoration-thickness: 2px;
       text-underline-offset: 4px;
     }
 
-    .tp-home .tph-band-item a:hover {
-      text-decoration-color: var(--tp-paper);
+    .tp-home .tph-more-l {
+      align-self: flex-start;
+      font-weight: 500;
     }
 
-    .tp-home .tph-band-item p {
+    .tp-home .tph-list {
+      border-top: 1px solid var(--tp-line);
+    }
+
+    .tp-home .tph-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--tp-line);
+      font-weight: 500;
+    }
+
+    .tp-home .tph-arrow {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      background-color: var(--tp-muted);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    .tp-home .tph-out {
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 16L18 6M10 6h8v8'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 16L18 6M10 6h8v8'/%3E%3C/svg%3E");
+    }
+
+    /* 3. Tasks: four columns under an ink line --------------------------- */
+    .tp-home .tph-tasks {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .tp-home .tph-task {
+      padding-top: 16px;
+      border-top: 1px solid var(--tp-ink);
+    }
+
+    .tp-home .tph-task h3 {
+      margin-bottom: 12px;
+      font-size: 22px;
+      line-height: 1.25;
+    }
+
+    .tp-home .tph-task ul {
+      display: grid;
+      gap: 10px;
+    }
+
+    .tp-home .tph-task a {
+      display: block;
+    }
+
+    .tp-home .tph-task b {
+      font-weight: 500;
+    }
+
+    .tp-home .tph-task a:hover b {
+      text-decoration: underline;
+      text-decoration-color: var(--tp-accent);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+
+    .tp-home .tph-task small {
+      display: block;
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--tp-muted);
+    }
+
+    /* 4. More help: white cards ------------------------------------------ */
+    .tp-home .tph-more {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .tp-home .tph-more a {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 24px;
+      background: var(--tp-raised);
+      border-radius: 8px;
+      box-shadow: inset 0 0 0 1px transparent;
+      transition: box-shadow 0.15s ease;
+    }
+
+    .tp-home .tph-more a:hover {
+      box-shadow: inset 0 0 0 1px var(--tp-ink);
+    }
+
+    .tp-home .tph-more b {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .tp-home .tph-more span:not(.tph-arrow) {
       font-size: 15px;
-      line-height: 1.5;
-      color: var(--tp-text-2);
+      line-height: 1.45;
+      color: var(--tp-g600);
     }
 
-    /* Rings move below the text once they would sit behind it */
-    @media (max-width: 1199px) {
+    /* 5. Narrower screens ------------------------------------------------ */
+    @media (max-width: 1180px) {
       .tp-home .tph-rings {
-        right: -330px;
-        top: auto;
-        bottom: -470px;
-        width: 700px;
-        height: 700px;
+        opacity: 0.6;
       }
 
-      .tp-home .tph-hero {
-        padding-bottom: 240px;
-      }
-
-      .tp-home .tph-modules,
-      .tp-home .tph-links {
+      .tp-home .tph-tasks,
+      .tp-home .tph-more {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-
-      .tp-home .tph-band-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
-      .tp-home .tph-band-title {
-        grid-column: 1 / -1;
-      }
     }
 
-    @media (max-width: 899px) {
-      .tp-home .tph-products {
+    @media (max-width: 860px) {
+      .tp-home {
+        --tph-gutter: 20px;
+      }
+
+      .tp-home .tph-rings {
+        display: none;
+      }
+
+      .tp-home .tph-hero .tph-wrap {
+        padding-top: 48px;
+        padding-bottom: 48px;
+      }
+
+      .tp-home .tph-hero-title {
+        font-size: 40px;
+      }
+
+      .tp-home .tph-search {
+        padding-right: 16px;
+      }
+
+      .tp-home .tph-search button {
+        display: none;
+      }
+
+      .tp-home .tph-quick a {
+        min-height: 44px;
+      }
+
+      .tp-home .tph-sec {
+        padding: 48px 0;
+      }
+
+      .tp-home .tph-sec-title {
+        margin-bottom: 20px;
+        font-size: 28px;
+      }
+
+      .tp-home .tph-split,
+      .tp-home .tph-mods {
         grid-template-columns: minmax(0, 1fr);
       }
 
-      .tp-home .tph-hero-title {
-        font-size: 56px;
+      .tp-home .tph-prod {
+        padding: 24px;
+      }
+
+      .tp-home .tph-task ul {
+        gap: 14px;
       }
     }
 
-    /* Phone: below 600px */
-    @media (max-width: 599px) {
-      .tp-home {
-        --tph-section: 64px;
-        --tph-hero-top: 40px;
-      }
-
-      /* Keeps the outer ring below the buttons */
-      .tp-home .tph-hero {
-        padding-bottom: 224px;
-      }
-
+    @media (max-width: 520px) {
       .tp-home .tph-hero-title {
-        font-size: 42px;
+        font-size: 36px;
       }
 
       .tp-home .tph-lead {
         font-size: 17px;
       }
 
-      .tp-home .tph-section-title,
-      .tp-home .tph-band-title {
-        font-size: 28px;
-      }
-
-      .tp-home .tph-btn {
-        height: 48px;
+      .tp-home .tph-quick .tph-label {
         width: 100%;
       }
 
-      .tp-home .tph-actions {
-        width: 100%;
+      .tp-home .tph-quick + .tph-quick {
+        margin-top: 20px;
       }
 
-      .tp-home .tph-product {
-        padding: 24px;
+      .tp-home .tph-prod-head .tph-prod-logo.tph-mark {
+        display: none;
       }
 
-      .tp-home .tph-modules,
-      .tp-home .tph-links,
-      .tp-home .tph-band-grid {
+      .tp-home .tph-tasks,
+      .tp-home .tph-more {
         grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
       }
 
-      .tp-home .tph-band {
-        padding: 48px 0;
+      .tp-home .tph-more {
+        gap: 16px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .tp-home .tph-card,
-      .tp-home .tph-btn {
-        transition: none;
+      .tp-home * {
+        transition: none !important;
       }
     }
   </style>
@@ -469,167 +610,147 @@
 
 <body>
   <div className="tp-home">
+
     <section className="tph-hero">
-      <img className="tph-rings tph-light" src="media/brand/rings-on-light.svg" alt="" aria-hidden="true" />
-      <img className="tph-rings tph-dark" src="media/brand/rings-on-dark.svg" alt="" aria-hidden="true" />
-      <div className="tph-wrap tph-hero-inner">
-        <p className="tph-label">Documentation</p>
+      <img className="tph-rings" src="media/brand/rings-on-dark.svg" alt="" aria-hidden="true" />
+      <div className="tph-wrap">
         <h1 className="tph-hero-title">Transpara documentation</h1>
-        <p className="tph-lead">Guides and reference for the Transpara Platform and Visual KPI. Install it, connect your data, build KPIs and dashboards, and put them to work.</p>
-        <div className="tph-actions">
-          <a className="tph-btn tph-btn-primary" href="/transpara-platform/getting-started/">Get started</a>
-          <a className="tph-btn tph-btn-secondary" href="/visual-kpi/getting-started/what-is-visual-kpi">Visual KPI docs</a>
+        <p className="tph-lead">Install, connect, build and run the Transpara platform and Visual KPI.</p>
+        <form className="tph-search" action="search" method="get" role="search">
+          <span className="tph-search-icon" aria-hidden="true"></span>
+          <input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autoComplete="off" />
+          <button type="submit">Search</button>
+        </form>
+        <p className="tph-ask">Or open Ask AI, at the bottom right of any page, and ask a question in your own words.</p>
+        <nav className="tph-quick" aria-label="Start here">
+          <span className="tph-label">Start here</span>
+          <a href="/transpara-platform/getting-started/">What is the Transpara platform?</a>
+          <a href="/transpara-platform/setup/deployment">Deployment</a>
+          <a href="/transpara-platform/setup/data-extractors/extractors">Extractors</a>
+          <a href="/transpara-platform/tview/working-with-ai">Working with AI</a>
+        </nav>
+        <nav className="tph-quick" aria-label="Core topics">
+          <span className="tph-label">Core topics</span>
+          <a href="/visual-kpi/end-user/basic-navigation/alerts">Alerts</a>
+          <a href="/visual-kpi/end-user/features/visualizations/visualizations">Visualizations</a>
+          <a href="/transpara-platform/tcalc/">Calculations</a>
+          <a href="/transpara-platform/tstore/">Historian</a>
+          <a href="/transpara-platform/getting-started/tmodel">Modeling and hierarchy</a>
+        </nav>
+      </div>
+    </section>
+
+    <section className="tph-sec" aria-label="Products">
+      <div className="tph-wrap tph-split">
+        <div className="tph-prod">
+          <div className="tph-prod-head">
+            <h2><a href="/transpara-platform/getting-started/">Transpara platform</a></h2>
+            <img className="tph-prod-logo tph-mark" src="media/brand/transpara-logo-on-light.svg" alt="" />
+          </div>
+          <p>Real-time operations software with Industrial AI built in. Set up the platform, connect your data and work in each module.</p>
+          <div className="tph-mods">
+            <a className="tph-mod" href="/transpara-platform/tview/">
+              <img src="media/brand/modules/transpara-module-tview-on-light-large.svg" alt="" />
+              <span className="tph-mod-txt"><b>tView</b><span>Dashboards and visualizations for KPIs, alerts and analytics results in real time.</span></span>
+            </a>
+            <a className="tph-mod" href="/transpara-platform/tstudio/">
+              <img src="media/brand/modules/transpara-module-tstudio-on-light-large.svg" alt="" />
+              <span className="tph-mod-txt"><b>tStudio</b><span>Configure the platform, create models, define templates and manage access.</span></span>
+            </a>
+            <a className="tph-mod" href="/transpara-platform/getting-started/tmodel">
+              <img src="media/brand/modules/transpara-module-tmodel-on-light-large.svg" alt="" />
+              <span className="tph-mod-txt"><b>tModel</b><span>Your assets, KPIs and templates in one knowledge graph.</span></span>
+            </a>
+            <a className="tph-mod" href="/transpara-platform/tstore/">
+              <img src="media/brand/modules/transpara-module-tstore-on-light-large.svg" alt="" />
+              <span className="tph-mod-txt"><b>tStore</b><span>Time-series data, as a temporary cache or as persistent storage.</span></span>
+            </a>
+            <a className="tph-mod" href="/transpara-platform/tcalc/">
+              <img src="media/brand/modules/transpara-module-tcalc-on-light-large.svg" alt="" />
+              <span className="tph-mod-txt"><b>tCalc</b><span>Real-time and event-triggered calculations.</span></span>
+            </a>
+            <a className="tph-mod" href="/transpara-platform/ai/agentic-monitoring-service">
+              <img src="media/brand/modules/transpara-module-ai-on-light-large.svg" alt="" />
+              <span className="tph-mod-txt"><b>AI</b><span>Ask tView about your operations, and let Agentic Monitoring watch for you.</span></span>
+            </a>
+          </div>
+          <a className="tph-tl tph-more-l" href="/transpara-platform/getting-started/">Start with What is the Transpara platform?</a>
+        </div>
+
+        <div className="tph-prod tph-small">
+          <div className="tph-prod-head">
+            <h2><a href="/visual-kpi/getting-started/what-is-visual-kpi">Visual KPI</a></h2>
+            <img className="tph-prod-logo" src="media/brand/VisualKPI-on-light.svg" alt="" />
+          </div>
+          <p>Our original product, fully supported.</p>
+          <ul className="tph-list">
+            <li><a href="/visual-kpi/getting-started/what-is-visual-kpi"><span>What is Visual KPI?</span><i className="tph-arrow" aria-hidden="true"></i></a></li>
+            <li><a href="/visual-kpi/setup-and-administration/installation/prepare-your-system"><span>Prepare Your System</span><i className="tph-arrow" aria-hidden="true"></i></a></li>
+            <li><a href="/visual-kpi/setup-and-administration/interfaces/interfaces"><span>Interfaces</span><i className="tph-arrow" aria-hidden="true"></i></a></li>
+            <li><a href="/visual-kpi/visual-kpi-designer/overview"><span>Visual KPI Designer</span><i className="tph-arrow" aria-hidden="true"></i></a></li>
+            <li><a href="/visual-kpi/end-user/overview"><span>Using Visual KPI</span><i className="tph-arrow" aria-hidden="true"></i></a></li>
+            <li><a href="/visual-kpi/reference/functions"><span>Functions and Formulas</span><i className="tph-arrow" aria-hidden="true"></i></a></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section className="tph-section">
+    <section className="tph-sec">
       <div className="tph-wrap">
-        <div className="tph-section-head">
-          <p className="tph-label">Products</p>
-          <h2 className="tph-section-title">Start with your product</h2>
-        </div>
-        <div className="tph-products">
-          <a className="tph-card tph-product" href="/transpara-platform/getting-started/">
-            <div className="tph-product-head">
-              <img className="tph-product-mark tph-light" src="media/brand/transpara-mark-on-light.svg" alt="" />
-              <img className="tph-product-mark tph-dark" src="media/brand/transpara-mark-on-dark.svg" alt="" />
-              <h3 className="tph-product-title">Transpara Platform</h3>
-            </div>
-            <p>Real-time operations software with Industrial AI built in. Connect your systems, model your operations and see what's happening now.</p>
-            <span className="tph-more">Explore the platform</span>
-          </a>
-          <a className="tph-card tph-product" href="/visual-kpi/getting-started/what-is-visual-kpi">
-            <div className="tph-product-head">
-              <img className="tph-product-logo tph-light" src="media/brand/VisualKPI-on-light.svg" alt="Visual KPI" />
-              <img className="tph-product-logo tph-dark" src="media/brand/VisualKPI-on-dark.svg" alt="Visual KPI" />
-            </div>
-            <p>Connect industrial, business and external data to build KPIs, dashboards, analytics and alerts in one view.</p>
-            <span className="tph-more">Explore Visual KPI</span>
-          </a>
+        <h2 className="tph-sec-title">Find it by what you're doing</h2>
+        <div className="tph-tasks">
+          <div className="tph-task">
+            <h3>Install and set up</h3>
+            <ul>
+              <li><a href="/transpara-platform/setup/system-requirements"><b>System Requirements</b><small>Transpara platform</small></a></li>
+              <li><a href="/transpara-platform/setup/deployment"><b>Deployment</b><small>Transpara platform</small></a></li>
+              <li><a href="/visual-kpi/setup-and-administration/installation/prepare-your-system"><b>Prepare Your System</b><small>Visual KPI</small></a></li>
+              <li><a href="/visual-kpi/setup-and-administration/installation/install-visual-kpi-server-manager"><b>Install Visual KPI Server Manager</b><small>Visual KPI</small></a></li>
+            </ul>
+          </div>
+          <div className="tph-task">
+            <h3>Connect your data</h3>
+            <ul>
+              <li><a href="/transpara-platform/setup/data-extractors/extractors"><b>Extractors</b><small>Transpara platform</small></a></li>
+              <li><a href="/visual-kpi/setup-and-administration/interfaces/data-sources"><b>Supported Data Sources</b><small>Visual KPI</small></a></li>
+              <li><a href="/visual-kpi/setup-and-administration/interfaces/configuring-interfaces"><b>Configuration</b><small>Visual KPI interfaces</small></a></li>
+              <li><a href="/visual-kpi/setup-and-administration/interfaces/working-with-interfaces/odbc"><b>ODBC Interface</b><small>Visual KPI</small></a></li>
+            </ul>
+          </div>
+          <div className="tph-task">
+            <h3>Build KPIs and dashboards</h3>
+            <ul>
+              <li><a href="/transpara-platform/getting-started/tmodel"><b>tModel</b><small>Transpara platform</small></a></li>
+              <li><a href="/visual-kpi/visual-kpi-designer/authoring/kpis/kpis"><b>KPIs</b><small>Visual KPI Designer</small></a></li>
+              <li><a href="/visual-kpi/visual-kpi-designer/authoring/charts/charts"><b>Charts</b><small>Visual KPI Designer</small></a></li>
+              <li><a href="/visual-kpi/visual-kpi-designer/best-practices"><b>Best Practices</b><small>Visual KPI Designer</small></a></li>
+            </ul>
+          </div>
+          <div className="tph-task">
+            <h3>Use it every day</h3>
+            <ul>
+              <li><a href="/transpara-platform/tview/working-with-ai"><b>Working with AI</b><small>tView</small></a></li>
+              <li><a href="/transpara-platform/ai/agentic-monitoring-service"><b>Agentic Monitoring Service</b><small>Transpara platform</small></a></li>
+              <li><a href="/visual-kpi/end-user/features/dashboards"><b>Dashboards</b><small>Visual KPI</small></a></li>
+              <li><a href="/visual-kpi/reference/functions"><b>Functions and Formulas</b><small>Visual KPI reference</small></a></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <section className="tph-section">
+    <section className="tph-sec">
       <div className="tph-wrap">
-        <div className="tph-section-head">
-          <p className="tph-label">Modules</p>
-          <h2 className="tph-section-title">Go straight to a Transpara Platform module</h2>
-        </div>
-        <div className="tph-modules">
-          <a className="tph-card tph-module" href="/transpara-platform/tview/">
-            <img className="tph-module-icon tph-light" src="media/brand/modules/transpara-module-tview-on-light-large.svg" alt="" />
-            <img className="tph-module-icon tph-dark" src="media/brand/modules/transpara-module-tview-on-dark-large.svg" alt="" />
-            <h3 className="tph-module-name"><span className="tph-t">t</span>View</h3>
-            <p>See operations as they happen, with dashboards, the activity feed and collaboration.</p>
-          </a>
-          <a className="tph-card tph-module" href="/transpara-platform/tstudio/">
-            <img className="tph-module-icon tph-light" src="media/brand/modules/transpara-module-tstudio-on-light-large.svg" alt="" />
-            <img className="tph-module-icon tph-dark" src="media/brand/modules/transpara-module-tstudio-on-dark-large.svg" alt="" />
-            <h3 className="tph-module-name"><span className="tph-t">t</span>Studio</h3>
-            <p>Configure models, calculations and administration in one web environment.</p>
-          </a>
-          <a className="tph-card tph-module" href="/transpara-platform/getting-started/tmodel">
-            <img className="tph-module-icon tph-light" src="media/brand/modules/transpara-module-tmodel-on-light-large.svg" alt="" />
-            <img className="tph-module-icon tph-dark" src="media/brand/modules/transpara-module-tmodel-on-dark-large.svg" alt="" />
-            <h3 className="tph-module-name"><span className="tph-t">t</span>Model</h3>
-            <p>Structure KPIs, assets and metadata in one semantic model.</p>
-          </a>
-          <a className="tph-card tph-module" href="/transpara-platform/tstore/">
-            <img className="tph-module-icon tph-light" src="media/brand/modules/transpara-module-tstore-on-light-large.svg" alt="" />
-            <img className="tph-module-icon tph-dark" src="media/brand/modules/transpara-module-tstore-on-dark-large.svg" alt="" />
-            <h3 className="tph-module-name"><span className="tph-t">t</span>Store</h3>
-            <p>Store and serve time-series and historical data.</p>
-          </a>
-          <a className="tph-card tph-module" href="/transpara-platform/tcalc/">
-            <img className="tph-module-icon tph-light" src="media/brand/modules/transpara-module-tcalc-on-light-large.svg" alt="" />
-            <img className="tph-module-icon tph-dark" src="media/brand/modules/transpara-module-tcalc-on-dark-large.svg" alt="" />
-            <h3 className="tph-module-name"><span className="tph-t">t</span>Calc</h3>
-            <p>Run real-time, event-triggered calculations across the platform.</p>
-          </a>
-          <a className="tph-card tph-module" href="/transpara-platform/ai/agentic-monitoring-service">
-            <img className="tph-module-icon tph-light" src="media/brand/modules/transpara-module-ai-on-light-large.svg" alt="" />
-            <img className="tph-module-icon tph-dark" src="media/brand/modules/transpara-module-ai-on-dark-large.svg" alt="" />
-            <h3 className="tph-module-name">AI</h3>
-            <p>Let agentic monitoring surface what needs your attention.</p>
-          </a>
-          <a className="tph-card tph-module" href="/transpara-platform/setup/data-extractors/extractors">
-            <img className="tph-module-icon tph-light" src="media/brand/modules/transpara-module-extractors-on-light-large.svg" alt="" />
-            <img className="tph-module-icon tph-dark" src="media/brand/modules/transpara-module-extractors-on-dark-large.svg" alt="" />
-            <h3 className="tph-module-name">Extractors</h3>
-            <p>Bring in data from historians, SCADA and other sources.</p>
-          </a>
-          <a className="tph-card tph-module" href="/transpara-platform/setup/system-requirements">
-            <img className="tph-module-icon tph-light" src="media/brand/modules/transpara-module-tsystem-on-light-large.svg" alt="" />
-            <img className="tph-module-icon tph-dark" src="media/brand/modules/transpara-module-tsystem-on-dark-large.svg" alt="" />
-            <h3 className="tph-module-name">Setup</h3>
-            <p>Check system requirements and deploy the platform.</p>
-          </a>
+        <h2 className="tph-sec-title">More help</h2>
+        <div className="tph-more">
+          <a href="https://www.transpara.com/release-notes/"><b>Release notes <span className="tph-arrow tph-out" aria-hidden="true"></span></b><span>What changed in each build, with new features and fixes. On transpara.com.</span></a>
+          <a href="https://www.transpara.com/training/"><b>Training <span className="tph-arrow tph-out" aria-hidden="true"></span></b><span>Free online courses.</span></a>
+          <a href="/faqs"><b>FAQs <span className="tph-arrow" aria-hidden="true"></span></b><span>Short answers to common questions.</span></a>
+          <a href="https://www.transpara.com/support/"><b>Support <span className="tph-arrow tph-out" aria-hidden="true"></span></b><span>Reach the Transpara team.</span></a>
         </div>
       </div>
     </section>
 
-    <section className="tph-section">
-      <div className="tph-wrap">
-        <div className="tph-section-head">
-          <p className="tph-label">Guides</p>
-          <h2 className="tph-section-title">Everything for Visual KPI</h2>
-        </div>
-        <div className="tph-links">
-          <a className="tph-card tph-link" href="/visual-kpi/getting-started/what-is-visual-kpi">
-            <h3 className="tph-link-title">Getting started</h3>
-            <p>What Visual KPI is and how it works.</p>
-          </a>
-          <a className="tph-card tph-link" href="/visual-kpi/setup-and-administration/overview">
-            <h3 className="tph-link-title">Setup and administration</h3>
-            <p>Install, connect interfaces and secure your server.</p>
-          </a>
-          <a className="tph-card tph-link" href="/visual-kpi/visual-kpi-designer/overview">
-            <h3 className="tph-link-title">Visual KPI Designer</h3>
-            <p>Build KPIs, groups, charts and dashboards.</p>
-          </a>
-          <a className="tph-card tph-link" href="/visual-kpi/end-user/overview">
-            <h3 className="tph-link-title">End user guide</h3>
-            <p>Find your way around dashboards, alerts and analytics.</p>
-          </a>
-          <a className="tph-card tph-link" href="/visual-kpi/setup-and-administration/interfaces/available-interfaces">
-            <h3 className="tph-link-title">Interfaces</h3>
-            <p>Every data source Visual KPI connects to.</p>
-          </a>
-          <a className="tph-card tph-link" href="/visual-kpi/reference/references">
-            <h3 className="tph-link-title">Reference</h3>
-            <p>Keywords, settings and configuration details.</p>
-          </a>
-          <a className="tph-card tph-link" href="/visual-kpi/reference/functions">
-            <h3 className="tph-link-title">Functions and formulas</h3>
-            <p>Syntax and examples for every function.</p>
-          </a>
-          <a className="tph-card tph-link" href="/glossary">
-            <h3 className="tph-link-title">Glossary</h3>
-            <p>The terms used across the docs.</p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section className="tph-band">
-      <div className="tph-wrap tph-band-grid">
-        <h2 className="tph-band-title">Help when you need it<span className="tph-period">.</span></h2>
-        <div className="tph-band-item">
-          <a href="/changelog">Release notes</a>
-          <p>What changed in each build, with new features and fixes.</p>
-        </div>
-        <div className="tph-band-item">
-          <a href="/faqs">FAQs</a>
-          <p>Answers on setup, integrations, cost and support.</p>
-        </div>
-        <div className="tph-band-item">
-          <a href="https://www.transpara.com/contact-us/">Contact support</a>
-          <p>Talk to the Transpara team about your installation.</p>
-        </div>
-      </div>
-    </section>
   </div>
 </body>
 

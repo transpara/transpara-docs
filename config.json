@@ -1,6 +1,6 @@
 {
   "websiteName": "Transpara Documentation",
-  "description": "Transpara Visual KPI documentation: connect industrial, business, and external data sources to build KPIs, dashboards, analytics, and alerts in one view.",
+  "description": "Transpara documentation: install, connect, build and run the Transpara platform and Visual KPI.",
   "images": {
     "logo": "media/brand/transpara-logo-on-light.svg",
     "favicon": "media/brand/favicon.ico",
@@ -20,11 +20,11 @@
   },
   "colorMode": {
     "default": "light",
-    "switchOff": false
+    "switchOff": true
   },
   "apiFiles": [],
   "homepage": "homepage.html",
-  "changelog": true,
+  "changelog": false,
   "integrations": {
     "askAi": {
       "helpscout": "f188798e-9505-4b74-b363-2a8a0a452fe4"
@@ -32,17 +32,38 @@
   },
   "navbar": [
     {
+      "label": "Transpara platform",
+      "sidebarRef": "transpara-platform"
+    },
+    {
       "label": "Visual KPI",
-      "icon": "Gauge",
       "sidebarRef": "visual-kpi"
     },
     {
-      "label": "Transpara Platform",
-      "icon": "Layout",
-      "sidebarRef": "transpara-platform"
+      "label": "Release notes",
+      "link": "https://www.transpara.com/release-notes/"
     }
   ],
-  "externalLinks": [],
+  "externalLinks": [
+    {
+      "name": "Training",
+      "link": "https://www.transpara.com/training/",
+      "style": "link"
+    },
+    {
+      "name": "Support",
+      "link": "https://www.transpara.com/support/",
+      "style": "link"
+    },
+    {
+      "name": "transpara.com",
+      "link": "https://www.transpara.com/",
+      "style": "link"
+    }
+  ],
+  "footer": {
+    "copyright": "<nav class=\"tp-foot\" aria-label=\"Footer\"><div class=\"tp-foot-cols\"><div class=\"tp-foot-brand\"><a class=\"tp-foot-logo\" href=\"/\" aria-label=\"Transpara documentation home\"></a><p class=\"tp-foot-tag\">Now you know.</p></div><div><p class=\"tp-foot-label\">Documentation</p><ul><li><a href=\"/transpara-platform/getting-started/\">Transpara platform</a></li><li><a href=\"/visual-kpi/getting-started/what-is-visual-kpi\">Visual KPI</a></li><li><a href=\"https://www.transpara.com/release-notes/\">Release notes</a></li><li><a href=\"/faqs\">Frequently Asked Questions</a></li><li><a href=\"/glossary\">Glossary</a></li></ul></div><div><p class=\"tp-foot-label\">Learn</p><ul><li><a href=\"https://www.transpara.com/training/\">Training</a></li><li><a href=\"https://www.transpara.com/news-events/\">News and events</a></li><li><a href=\"https://www.transpara.com/software-downloads/\">Software downloads</a></li></ul></div><div><p class=\"tp-foot-label\">Get help</p><ul><li><a href=\"https://www.transpara.com/support/\">Support</a></li><li><a href=\"https://www.transpara.com/contact-us/\">Talk to us</a></li><li><a href=\"https://www.transpara.com/\">transpara.com</a></li></ul></div></div><div class=\"tp-foot-legal\"><span>&copy; 2026 Transpara</span><span class=\"tp-foot-legal-links\"><a href=\"https://www.transpara.com/privacy-policy/\">Privacy policy</a><a href=\"https://www.transpara.com/terms-of-use/\">Terms of use</a><a href=\"https://www.transpara.com/legal/\">Legal</a></span></div></nav>"
+  },
   "sidebars": [
     {
       "sidebarRef": "visual-kpi",
