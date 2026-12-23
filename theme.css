@@ -195,7 +195,7 @@ html .wd-article li {
 }
 
 /* Links in running text: ink words, 2px Green 69 underline, ink on hover */
-html .wd-article a:not(.wd-card):not(.wd-heading-anchor):not([class*="wd-prevnext"]):not(.wd-tab-link):not(.wd-breadcrumb-item a),
+html .wd-article a:not(.wd-card):not(.wd-heading-anchor):not([class*="wd-prevnext"]):not(.wd-tab-link):not(.wd-breadcrumb-item a):not(.tp-toc-link),
 html .wd-footer-column-links a:hover {
   color: var(--tp-ink);
   text-decoration: underline;
@@ -204,7 +204,7 @@ html .wd-footer-column-links a:hover {
   text-underline-offset: 4px;
 }
 
-html .wd-article a:not(.wd-card):not(.wd-heading-anchor):not([class*="wd-prevnext"]):not(.wd-tab-link):not(.wd-breadcrumb-item a):hover {
+html .wd-article a:not(.wd-card):not(.wd-heading-anchor):not([class*="wd-prevnext"]):not(.wd-tab-link):not(.wd-breadcrumb-item a):not(.tp-toc-link):hover {
   text-decoration-color: var(--tp-ink);
 }
 
@@ -241,35 +241,6 @@ html .wd-topbar-brand span {
   color: var(--tp-g600);
 }
 
-/* Search: kept where and as small as WriteDocs has it (Robert, Dec 22), in
-   the field style of the design system: white, a 1px Muted edge, 4px
-   corners, an ink edge on hover */
-html .wd-search-trigger {
-  height: 36px;
-  max-width: 220px;
-  padding: 0 10px 0 12px;
-  gap: 10px;
-  background: var(--tp-white);
-  border: 1px solid var(--tp-muted);
-  border-radius: 4px;
-  color: var(--tp-muted);
-  font-size: 15px;
-}
-
-html .wd-search-trigger:hover {
-  border-color: var(--tp-ink);
-  background: var(--tp-white);
-}
-
-html .wd-search-trigger svg {
-  color: var(--tp-ink);
-}
-
-html .wd-search-kbd {
-  border-radius: 2px;
-  border-color: var(--tp-line);
-}
-
 /* Tabs: plain text, 28px apart, lined up with the logo. Hover only darkens
    the text; the current tab is ink at 600 over a 2px ink bar (the accent is
    set in writedocs.json) */
@@ -295,12 +266,16 @@ html .wd-tab-link:hover {
 }
 
 @media (max-width: 860px) {
+  /* 12px above the logo; the search box is a row of its own under it */
   html .wd-topbar-row-brand .wd-topbar-inner {
-    min-height: 56px;
+    min-height: 0;
+    padding-top: 12px;
+    padding-bottom: 12px;
     gap: 8px;
   }
 
   html .wd-topbar-brand {
+    min-height: 40px;
     gap: 10px;
   }
 
@@ -311,10 +286,6 @@ html .wd-tab-link:hover {
   html .wd-topbar-brand span {
     padding-left: 10px;
     font-size: 15px;
-  }
-
-  html .wd-search-trigger {
-    max-width: none;
   }
 
   html .wd-topbar-tabs {
@@ -511,18 +482,23 @@ html .wd-copy-page-primary.wd-copy-page-primary {
   border-radius: 4px 0 0 4px;
 }
 
-/* The search window is a dialog: 8px corners, the design system's light
-   dialog shadow */
-html .wd-search-modal.wd-search-modal {
-  border-radius: 8px;
-  box-shadow: 0 12px 40px rgba(27, 30, 34, 0.22);
+/* Breadcrumbs: Docs > product > groups (page-chrome.js adds the product).
+   24px lines when they wrap; WriteDocs' margin for list items in an article
+   pushed the lines apart */
+html .wd-article .wd-breadcrumbs {
+  margin-bottom: 14px;
 }
 
-html .wd-search-esc.wd-search-esc {
-  border-radius: 4px;
+html .wd-breadcrumb-list.wd-breadcrumb-list {
+  gap: 0 6px;
 }
 
-/* Breadcrumbs */
+html .wd-article .wd-breadcrumb-item.wd-breadcrumb-item {
+  gap: 6px;
+  margin: 0;
+  line-height: 24px;
+}
+
 html .wd-breadcrumb-item,
 html .wd-breadcrumb-item a {
   color: var(--tp-g600);
@@ -535,6 +511,86 @@ html .wd-breadcrumb-item a:hover {
   text-decoration-color: var(--tp-g69);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
+}
+
+/* On this page, folded under the title: where WriteDocs hides the column on
+   the right (1150px and narrower). Built by page-chrome.js */
+html .tp-toc {
+  display: none;
+}
+
+@media (max-width: 1150px) {
+  html .tp-toc {
+    display: block;
+    margin: 20px 0 24px;
+    border: 1px solid var(--tp-line);
+    border-radius: 8px;
+    background: var(--tp-white);
+  }
+
+  html .tp-toc summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    font-stretch: 75%;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--tp-g600);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  html .tp-toc summary::-webkit-details-marker {
+    display: none;
+  }
+
+  html .tp-toc summary::after {
+    content: "";
+    flex: none;
+    width: 16px;
+    height: 16px;
+    background-color: var(--tp-ink);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: transform 0.15s;
+  }
+
+  html .tp-toc[open] summary::after {
+    transform: rotate(90deg);
+  }
+
+  html .wd-article .tp-toc ul {
+    margin: 0;
+    padding: 0 16px 10px;
+    list-style: none;
+  }
+
+  html .wd-article .tp-toc li {
+    margin: 0;
+  }
+
+  html .wd-article .tp-toc .tp-toc-sub {
+    padding-left: 14px;
+  }
+
+  html .wd-article .tp-toc .tp-toc-link {
+    display: block;
+    padding: 10px 0;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--tp-g600);
+    text-decoration: none;
+  }
+
+  html .wd-article .tp-toc .tp-toc-link:hover {
+    color: var(--tp-ink);
+  }
 }
 
 /* 5. Content components ---------------------------------------------------- */

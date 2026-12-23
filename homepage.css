@@ -12,6 +12,90 @@
   max-width: none;
 }
 
+/* The header starts dark, one band with the search area under a #3F4345
+   hairline, and turns light once you scroll (page-chrome.js adds
+   .tp-scrolled). Its search box stays hidden until then: the page's own big
+   one is on screen. */
+body:has(.tp-home) .wd-topbar {
+  transition: background-color 0.2s ease-out, border-color 0.2s ease-out;
+}
+
+body:has(.tp-home) .wd-topbar:not(.tp-scrolled) {
+  --wd-navbar-background: var(--tp-ink);
+  --wd-navbar-foreground: var(--tp-border);
+  --wd-navbar-hover: var(--tp-g800);
+  border-bottom-color: #3f4345;
+}
+
+body:has(.tp-home) .wd-topbar:not(.tp-scrolled) .wd-logo-light {
+  display: none;
+}
+
+body:has(.tp-home) .wd-topbar:not(.tp-scrolled) .wd-logo-dark {
+  display: block;
+}
+
+body:has(.tp-home) .wd-topbar:not(.tp-scrolled) .wd-topbar-brand span {
+  border-left-color: #3f4345;
+  color: var(--tp-border);
+}
+
+body:has(.tp-home) .wd-topbar:not(.tp-scrolled) .wd-topbar-links a,
+body:has(.tp-home) .wd-topbar:not(.tp-scrolled) .wd-mobile-menu-toggle,
+body:has(.tp-home) .wd-topbar:not(.tp-scrolled) .wd-topbar-links-toggle {
+  color: var(--tp-paper);
+}
+
+body:has(.tp-home) .wd-topbar:not(.tp-scrolled) .wd-mobile-menu-toggle:hover {
+  background: var(--tp-g800);
+}
+
+body:has(.tp-home) .wd-topbar:not(.tp-scrolled) .wd-topbar-links a:hover {
+  text-decoration-color: var(--tp-lime);
+}
+
+body:has(.tp-home) .wd-topbar:not(.tp-scrolled) .wd-tab-link {
+  color: var(--tp-border);
+}
+
+body:has(.tp-home) .wd-topbar:not(.tp-scrolled) .wd-tab-link:hover,
+body:has(.tp-home) .wd-topbar:not(.tp-scrolled) .wd-tab-link.active {
+  color: var(--tp-white);
+}
+
+body:has(.tp-home) .wd-topbar:not(.tp-scrolled) .wd-tab-link.active {
+  border-bottom-color: var(--tp-white);
+}
+
+body:has(.tp-home) .wd-topbar:not(.tp-scrolled) a::after {
+  background-color: var(--tp-border);
+}
+
+body:has(.tp-home) .wd-topbar:not(.tp-scrolled) :focus-visible {
+  outline-color: var(--tp-lime);
+}
+
+body:has(.tp-home) .tp-box {
+  transition: opacity 0.2s ease-out, visibility 0.2s;
+}
+
+body:has(.tp-home) .wd-topbar:not(.tp-scrolled) .tp-box {
+  visibility: hidden;
+  opacity: 0;
+}
+
+@media (max-width: 860px) {
+  body:has(.tp-home) .wd-topbar:not(.tp-scrolled) .tp-box {
+    display: none;
+  }
+
+  /* The box adds a 52px row (44px and an 8px gap) once you scroll; taking it
+     back below the header keeps the page from jumping */
+  body:has(.tp-home) .wd-topbar.tp-scrolled {
+    margin-bottom: -52px;
+  }
+}
+
 .tp-home {
   /* Roles for this page, from the brand tokens in theme.css */
   --tp-ground: var(--tp-paper);
@@ -151,7 +235,7 @@
   border-radius: 4px;
 }
 
-.tp-home .tph-search:focus-visible {
+.tp-home .tph-search:focus-within {
   outline: 0;
   box-shadow: 0 0 0 2px var(--tp-ink), 0 0 0 4px var(--tp-lime);
 }
@@ -166,9 +250,9 @@
 }
 
 .tp-home .tph-search {
+  box-sizing: border-box;
   width: 100%;
-  font: inherit;
-  text-align: left;
+  margin: 0;
   cursor: text;
 }
 
@@ -176,14 +260,22 @@
   border-color: var(--tp-border);
 }
 
-.tp-home .tph-search-ph {
+.tp-home .tph-search-input {
   flex: 1;
   min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
   font-size: 17px;
-  color: var(--tp-g600);
-  white-space: nowrap;
-  overflow: hidden;
+  color: var(--tp-ink);
   text-overflow: ellipsis;
+}
+
+.tp-home .tph-search-input::placeholder {
+  color: var(--tp-g600);
+  opacity: 1;
 }
 
 .tp-home .tph-search-btn {
@@ -204,7 +296,7 @@
   transition: background-color 0.15s ease;
 }
 
-.tp-home .tph-search:hover .tph-search-btn {
+.tp-home .tph-search-btn:hover {
   background: var(--tp-g69);
 }
 

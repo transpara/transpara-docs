@@ -1,0 +1,32 @@
+---
+title: Search results
+description: 'Search the Transpara platform and Visual KPI documentation.'
+mode: custom
+seo:
+  noindex: true
+---
+
+{/* The search results page: where Enter in a search box goes. It is not in the
+    menu. search.js fills it in; styles are in search.css. */}
+
+<div className="tp-results" data-pagefind-ignore="all">
+  <h1>Search results</h1>
+  <form className="tp-results-box" action="/search/" role="search">
+    <span className="tp-i tp-i-search" aria-hidden="true"></span>
+    <input type="text" name="q" aria-label="Search the documentation" placeholder="Search the documentation" autoComplete="off" autoCapitalize="off" spellCheck="false" enterKeyHint="search" />
+    <button type="submit">Search</button>
+  </form>
+  <div className="tp-results-bar">
+    <p className="tp-results-count" role="status"></p>
+    <label>
+      <span>Product</span>
+      <select>
+        <option value="">All products</option>
+        <option>Transpara platform</option>
+        <option>Visual KPI</option>
+      </select>
+    </label>
+  </div>
+  <ul className="tp-results-list"></ul>
+  <button type="button" className="tp-results-more" hidden>Show more results</button>
+</div>

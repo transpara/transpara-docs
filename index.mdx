@@ -5,8 +5,9 @@ mode: custom
 ---
 
 {/* Home page, Option C of the docs redesign board (draft 2, Dec 17).
-    Styles: homepage.css. The search field and "ask the AI assistant" open
-    the site search and Ask AI through home-search.js. */}
+    Styles: homepage.css. The header is dark until you scroll
+    (page-chrome.js). The search field and "ask the AI assistant" work
+    through search.js. */}
 
 <div className="tp-home">
 
@@ -15,17 +16,17 @@ mode: custom
     <div className="tph-wrap">
       <h1 className="tph-hero-title">Transpara documentation</h1>
       <p className="tph-lead">Install, connect, build and run the Transpara platform and Visual KPI.</p>
-      <button type="button" className="tph-search" data-tph-search aria-label="Search the documentation">
+      <form className="tph-search" action="/search/" role="search" data-tp-search>
         <span className="tph-search-icon" aria-hidden="true"></span>
-        <span className="tph-search-ph">Search the documentation</span>
-        <span className="tph-search-btn" aria-hidden="true">Search</span>
-      </button>
-      <p className="tph-ask">Or <button type="button" className="tph-tl" data-tph-ask>ask the AI assistant</button> a question in your own words.</p>
+        <input className="tph-search-input" type="text" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autoComplete="off" autoCapitalize="off" spellCheck="false" enterKeyHint="search" />
+        <button type="submit" className="tph-search-btn">Search</button>
+      </form>
+      <p className="tph-ask">Or <button type="button" className="tph-tl" data-tp-ask>ask the AI assistant</button> a question in your own words.</p>
       <nav className="tph-quick" aria-label="Start here">
         <span className="tph-label">Start here</span>
         <a href="/transpara-platform/getting-started/how-the-platform-works/">How the Platform Works</a>
         <a href="/transpara-platform/setup/deployment/">Deployment</a>
-        <a href="/transpara-platform/setup/data-extractors/extractors/">Extractors</a>
+        <a href="/transpara-platform/setup/data-extractors/extractors/">Data sources</a>
         <a href="/transpara-platform/tview/working-with-ai/">Working with AI</a>
       </nav>
       <nav className="tph-quick" aria-label="Core topics">

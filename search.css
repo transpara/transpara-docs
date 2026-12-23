@@ -1,0 +1,546 @@
+/* Search: the header box, the dropdown and the results page (/search/).
+   Follows "Search dropdown" and "Results page" on the design board. The
+   behavior is in search.js; brand tokens (--tp-*) come from theme.css. */
+
+/* 1. Icons ------------------------------------------------------------------ */
+.tp-i {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background-color: currentColor;
+  -webkit-mask: var(--tp-i) center / contain no-repeat;
+  mask: var(--tp-i) center / contain no-repeat;
+}
+
+.tp-i-search {
+  --tp-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E");
+}
+
+.tp-i-arrow {
+  --tp-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+}
+
+/* The brand AI icon (design system brand/module-icons), in one color */
+.tp-i-ai {
+  --tp-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M28 15 Q30.6 29.4 43.5 34 Q30.6 38.6 28 53 Q25.4 38.6 12.5 34 Q25.4 29.4 28 15 Z' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M46.5 11 Q47.8 16.6 53.5 18 Q47.8 19.4 46.5 25 Q45.2 19.4 39.5 18 Q45.2 16.6 46.5 11 Z'/%3E%3C/svg%3E");
+}
+
+.tp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 2. The header box --------------------------------------------------------- */
+/* Kept where and as small as WriteDocs has it (Robert, Dec 22), in the field
+   style of the design system: white, a 1px Muted edge, 4px corners */
+html .wd-search-trigger[hidden] {
+  display: none;
+}
+
+.tp-box {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 220px;
+  min-width: 0;
+  max-width: 220px;
+  height: 36px;
+  margin: 0;
+  padding: 0 8px 0 12px;
+  background: var(--tp-white);
+  border: 1px solid var(--tp-muted);
+  border-radius: 4px;
+  color: var(--tp-ink);
+  cursor: text;
+}
+
+.tp-box:hover {
+  border-color: var(--tp-ink);
+}
+
+.tp-box:focus-within {
+  border-color: var(--tp-ink);
+  box-shadow: 0 0 0 1px var(--tp-ink);
+}
+
+.tp-box input,
+.tp-dd-in input,
+.tp-results-box input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--tp-ink);
+  font-size: 15px;
+}
+
+.tp-box input::placeholder,
+.tp-dd-in input::placeholder,
+.tp-results-box input::placeholder {
+  color: var(--tp-muted);
+  opacity: 1;
+}
+
+.tp-box kbd,
+.tp-dd-all kbd {
+  flex: none;
+  padding: 2px 6px;
+  border: 1px solid var(--tp-line);
+  border-radius: 4px;
+  background: var(--tp-paper);
+  color: var(--tp-g600);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* 3. The dropdown ----------------------------------------------------------- */
+/* search.js sets left, top, width and the height it may take */
+.tp-dd {
+  position: fixed;
+  z-index: 9;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--tp-ink);
+  border-radius: 8px;
+  background: var(--tp-paper);
+  color: var(--tp-ink);
+  box-shadow: 0 12px 32px rgba(20, 24, 26, 0.16);
+  font-size: 17px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.tp-dd[hidden],
+.tp-dd [hidden],
+.tp-results [hidden] {
+  display: none;
+}
+
+.tp-dd-in {
+  display: none;
+}
+
+.tp-dd-res {
+  flex: 1;
+  min-height: 0;
+  padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.tp-dd-label {
+  padding: 14px 12px 6px;
+  font-size: 14px;
+  font-weight: 700;
+  font-stretch: 75%;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--tp-g600);
+}
+
+.tp-dd-msg:not(.tp-sr) {
+  margin: 0;
+  padding: 14px 12px;
+  font-size: 15px;
+  color: var(--tp-g600);
+}
+
+.tp-dd-all {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--tp-line);
+  background: var(--tp-white);
+  color: var(--tp-ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tp-dd-all span {
+  text-decoration: underline;
+  text-decoration-color: var(--tp-g69);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.tp-dd-all:hover span {
+  text-decoration-color: var(--tp-ink);
+}
+
+.tp-dd-all:focus-visible {
+  outline-offset: -4px;
+}
+
+/* 4. One result, in the dropdown and on the results page -------------------- */
+.tp-r {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 16px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  color: var(--tp-ink);
+  text-decoration: none;
+}
+
+.tp-r:hover,
+.tp-r[aria-selected="true"] {
+  background: var(--tp-white);
+  box-shadow: inset 0 0 0 1px var(--tp-line);
+}
+
+.tp-r[aria-selected="true"] {
+  box-shadow: inset 0 0 0 1px var(--tp-ink);
+}
+
+.tp-r b {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.tp-r mark {
+  padding: 0 2px;
+  border-radius: 2px;
+  background: var(--tp-lime);
+  color: var(--tp-ink);
+}
+
+.tp-r-kind {
+  align-self: start;
+  padding: 1px 8px;
+  border: 1px solid var(--tp-line);
+  border-radius: 4px;
+  background: var(--tp-paper);
+  color: var(--tp-g600);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tp-r-where {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  color: var(--tp-muted);
+}
+
+.tp-r-snip {
+  grid-column: 1 / -1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 15px;
+  color: var(--tp-g600);
+  overflow-wrap: anywhere;
+}
+
+/* 5. The Ask AI row --------------------------------------------------------- */
+.tp-ask {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 12px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--tp-ink);
+  color: var(--tp-paper);
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tp-ask:hover {
+  background: var(--tp-g800);
+}
+
+.tp-ask:focus-visible {
+  outline: 2px solid var(--tp-lime);
+  outline-offset: -4px;
+}
+
+.tp-ask-dot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  background: var(--tp-lime);
+  color: var(--tp-ink);
+}
+
+.tp-ask-dot .tp-i {
+  width: 22px;
+  height: 22px;
+}
+
+.tp-ask-txt {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tp-ask b {
+  font-weight: 600;
+}
+
+/* 6. The results page ------------------------------------------------------- */
+.wd-shell:has(.tp-results),
+.wd-main-col:has(.tp-results) {
+  max-width: none;
+  padding: 0;
+}
+
+.tp-results {
+  box-sizing: border-box;
+  max-width: 1360px;
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 48px 40px 96px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.tp-results > * {
+  box-sizing: border-box;
+  max-width: 860px;
+}
+
+.tp-results h1 {
+  margin: 0 0 24px;
+  font-size: 40px;
+  font-stretch: 88%;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+}
+
+.tp-results-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 4px 0 16px;
+  border: 1px solid var(--tp-muted);
+  border-radius: 4px;
+  background: var(--tp-white);
+}
+
+.tp-results-box:focus-within {
+  border-color: var(--tp-ink);
+  box-shadow: 0 0 0 1px var(--tp-ink);
+}
+
+.tp-results-box .tp-i {
+  width: 20px;
+  height: 20px;
+}
+
+.tp-results-box input {
+  font-size: 18px;
+}
+
+.tp-results-box button {
+  flex: none;
+  height: 46px;
+  padding: 0 24px;
+  border: 1px solid var(--tp-ink);
+  border-radius: 4px;
+  background: var(--tp-lime);
+  color: var(--tp-ink);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tp-results-box button:hover {
+  background: var(--tp-g69);
+}
+
+.tp-results-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--tp-line);
+}
+
+.tp-results-count {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tp-results-bar label {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--tp-g600);
+}
+
+.tp-results-bar select {
+  height: 36px;
+  padding: 0 32px 0 12px;
+  border: 1px solid var(--tp-muted);
+  border-radius: 4px;
+  appearance: none;
+  background: var(--tp-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314181A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 10px center / 14px no-repeat;
+  color: var(--tp-ink);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tp-results-bar select:hover {
+  border-color: var(--tp-ink);
+}
+
+.tp-results-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tp-results-list .tp-r {
+  padding: 14px 12px;
+}
+
+.tp-results-more {
+  height: 48px;
+  margin: 16px 0 0 12px;
+  padding: 0 24px;
+  border: 1px solid var(--tp-ink);
+  border-radius: 4px;
+  background: none;
+  color: var(--tp-ink);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tp-results-more:hover {
+  box-shadow: inset 0 0 0 1px var(--tp-ink);
+}
+
+/* One search box at a time: the results page has its own */
+body:has(.tp-results) .tp-box {
+  visibility: hidden;
+}
+
+/* 7. Phones ------------------------------------------------------------------ */
+@media (max-width: 860px) {
+  .tp-box {
+    order: 1;
+    flex: 1 1 100%;
+    max-width: none;
+    height: 44px;
+  }
+
+  .tp-box input {
+    font-size: 16px;
+  }
+
+  .tp-box kbd {
+    display: none;
+  }
+
+  body:has(.tp-results) .tp-box {
+    display: none;
+  }
+
+  /* The panel fills the screen, with its own box and a Cancel button */
+  .tp-dd {
+    inset: 0;
+    z-index: 1000;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .tp-dd-in {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 60px;
+    margin: 0;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--tp-line);
+    background: var(--tp-white);
+  }
+
+  .tp-dd-in .tp-i {
+    width: 20px;
+    height: 20px;
+  }
+
+  .tp-dd-in input {
+    font-size: 18px;
+  }
+
+  .tp-dd-x {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--tp-ink);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--tp-g69);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .tp-dd-all {
+    min-height: 52px;
+    box-sizing: border-box;
+  }
+
+  .tp-dd-all kbd {
+    display: none;
+  }
+
+  /* The Ask AI button would sit on top of the results */
+  .tp-dd-full #docsbotai-root::part(button) {
+    display: none !important;
+  }
+
+  .tp-results {
+    padding: 32px 20px 64px;
+  }
+
+  .tp-results h1 {
+    font-size: 32px;
+  }
+
+  .tp-results-bar select {
+    height: 44px;
+  }
+}
